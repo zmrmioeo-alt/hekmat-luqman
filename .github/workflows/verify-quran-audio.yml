@@ -3,25 +3,26 @@ on:
   push:
     branches: [main]
     paths:
-      - "preview.html"
+      - "quran.html"
       - ".github/workflows/verify-quran-audio.yml"
   workflow_dispatch:
 jobs:
   verify-audio:
     runs-on: ubuntu-latest
     steps:
-      - name: Check recitation audio mirrors
+      - name: Verify all 34 verse audio files from one reciter and source
         shell: bash
         run: |
           set -euo pipefail
-          check_audio() {
-            local url="$1"
-            local file="/tmp/audio-${RANDOM}.mp3"
-            echo "Checking: $url"
+          for n in $(seq -w 1 34); do
+            file="/tmp/luqman-\${n}.mp3"
+            url="https://everyayah.com/data/Alafasy_128kbps/031\${n}.mp3"
+            echo "Checking Surah 31, Ayah \${n}: \${url}"
             curl --fail --location --silent --show-error --max-time 45 --range 0-4095 "$url" --output "$file"
-            test "$(wc -c < "$file")" -gt 1000
-            echo "OK: received audio bytes ($(wc -c < "$file"))"
-          }
-          check_audio "https://everyayah.com/data/Alafasy_128kbps/031001.mp3"
-          check_audio "https://cdn.islamic.network/quran/audio/128/ar.alafasy/411.mp3"
-          check_audio "https://audio.globalquran.com/ar.alafasy/mp3/128kbs/411.mp3"
+            bytes="$(wc -c < "$file")"
+            if [ "$bytes" -lt 1000 ]; then
+              echo "Audio response too small for ayah \${n}: \${bytes} bytes"
+              exit 1
+            fi
+            echo "OK: ayah \${n}, \${bytes} bytes"
+          done
