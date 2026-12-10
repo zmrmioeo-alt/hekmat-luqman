@@ -87,17 +87,35 @@ function renderVerses(){
   if(verseMode==='arabic'){
    const ar=document.createElement('div');ar.className='arabic';ar.textContent=v.arabic;el.append(ar);
    const b=document.createElement('button');b.className='audio';b.textContent='▶ پخش تلاوت';b.type='button';
-   const status=document.createElement('div');status.className='audio-status';status.textContent='برای شنیدن تلاوت، دکمه را بزن.';
-   b.onclick=async()=>{
-    if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;activeAudio=null}
-    b.disabled=true;b.textContent='در حال بارگذاری…';status.textContent='در حال اتصال به فایل صوتی…';
-    const urls=[v.audio,'https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+v.globalNumber+'.mp3'].filter(Boolean);
-    let played=false;
-    for(const url of urls){
-     try{const a=new Audio();a.preload='none';a.src=url;a.onended=()=>{activeAudio=null;b.textContent='▶ پخش دوباره'};a.onerror=()=>{};await a.play();activeAudio=a;played=true;b.textContent='❚❚ در حال پخش';status.textContent='تلاوت قاری مشاری العفاسی';a.onpause=()=>{if(activeAudio===a){activeAudio=null;b.textContent='▶ ادامه تلاوت'}};break}catch(e){continue}
-    }
-    if(!played){b.textContent='↻ تلاش دوباره';status.textContent='فایل صوتی در دسترس نیست؛ اتصال اینترنت را بررسی کن.'}
-    b.disabled=false;
+   const status=document.createElement('div');status.className='audio-status';status.textContent='تلاوت مشاری العفاسی · برای پخش لمس کن';
+   let thisAudio=null, requestToken=0;
+   b.onclick=()=>{
+    if(thisAudio && !thisAudio.paused){thisAudio.pause();b.textContent='▶ ادامه تلاوت';status.textContent='پخش متوقف شد.';return}
+    if(activeAudio && activeAudio!==thisAudio){activeAudio.pause();activeAudio.currentTime=0}
+    const token=++requestToken;
+    b.disabled=true;b.textContent='در حال اتصال…';status.textContent='در حال آماده‌سازی فایل تلاوت…';
+    const ayah=String(v.numberInSurah).padStart(3,'0');
+    const globalNo=Number(v.globalNumber);
+    const urls=[
+     'https://everyayah.com/data/Alafasy_128kbps/031'+ayah+'.mp3',
+     'https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+globalNo+'.mp3',
+     'https://audio.globalquran.com/ar.alafasy/mp3/128kbs/'+globalNo+'.mp3'
+    ];
+    let index=0;
+    const tryNext=()=>{
+     if(token!==requestToken)return;
+     if(index>=urls.length){thisAudio=null;if(activeAudio&&activeAudio===thisAudio)activeAudio=null;b.disabled=false;b.textContent='↻ تلاش دوباره';status.textContent='هیچ‌یک از منابع صوتی پاسخ ندادند. اینترنت یا فیلترشکن مرورگر را بررسی کن.';return}
+     const url=urls[index++];status.textContent='در حال آزمایش منبع صوتی '+index+' از '+urls.length+'…';
+     const a=new Audio();a.preload='auto';thisAudio=a;activeAudio=a;
+     let failed=false;
+     const fail=()=>{if(failed)return;failed=true;if(thisAudio===a)thisAudio=null;if(activeAudio===a)activeAudio=null;tryNext()};
+     a.addEventListener('error',fail,{once:true});
+     a.addEventListener('playing',()=>{if(token!==requestToken)return;failed=true;b.disabled=false;b.textContent='❚❚ توقف تلاوت';status.textContent='تلاوت در حال پخش است · مشاری العفاسی';},{once:true});
+     a.addEventListener('ended',()=>{if(thisAudio===a)thisAudio=null;if(activeAudio===a)activeAudio=null;b.textContent='▶ پخش دوباره';status.textContent='تلاوت این آیه به پایان رسید.';});
+     a.src=url;a.load();
+     const promise=a.play();if(promise&&promise.catch)promise.catch(fail);
+    };
+    tryNext();
    };
    el.append(b,status);
   }else{
@@ -119,11 +137,11 @@ async function loadVerses(){
  const status=document.getElementById('verseStatus');status.textContent='در حال دریافت متن آیات و ترجمه…';
  try{
   const [a,t]=await Promise.all([
-   fetch('https://api.alquran.cloud/v1/surah/31/ar.alafasy').then(r=>{if(!r.ok)throw Error('Arabic API');return r.json()}),
+   fetch('https://api.alquran.cloud/v1/surah/31/quran-uthmani').then(r=>{if(!r.ok)throw Error('Arabic API');return r.json()}),
    fetch('https://api.alquran.cloud/v1/surah/31/fa.fooladvand').then(r=>{if(!r.ok)throw Error('Translation API');return r.json()})
   ]);
   if(a.code!==200||t.code!==200||a.data.ayahs.length!==34||t.data.ayahs.length!==34)throw Error('Invalid response');
-  verseData=a.data.ayahs.map((v,i)=>({numberInSurah:v.numberInSurah,globalNumber:v.number,arabic:v.text,audio:v.audio,translation:t.data.ayahs[i].text}));
+  verseData=a.data.ayahs.map((v,i)=>({numberInSurah:v.numberInSurah,globalNumber:v.number,arabic:v.text,translation:t.data.ayahs[i].text}));
   status.textContent='هر ۳۴ آیه و ترجمه آماده است؛ برای پخش تلاوت، دکمه هر آیه را بزن.';
   renderVerses();
  }catch(e){status.innerHTML='دریافت خودکار آیات ممکن نشد. اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کن.'}
