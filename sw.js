@@ -1,5 +1,5 @@
-const CACHE_NAME='hekmat-luqman-v1';
-const APP_SHELL=['./preview.html','./quran-data.json','./manifest.webmanifest','./icon.svg'];
+const CACHE_NAME='hekmat-luqman-v2';
+const APP_SHELL=['./index.html','./preview.html','./quran-data.json','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
 });
@@ -13,7 +13,8 @@ self.addEventListener('fetch',event=>{
  if(url.origin!==self.location.origin)return;
  if(request.mode==='navigate'){
   event.respondWith(fetch(request).then(response=>{
-   const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put('./preview.html',copy));return response;
+   if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put('./preview.html',copy));}
+   return response;
   }).catch(()=>caches.match('./preview.html')));
   return;
  }
