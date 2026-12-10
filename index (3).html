@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>حکمت لقمان | سوره لقمان</title>
+<style>
+:root{--green:#123b32;--green2:#1e5b49;--gold:#d9b66d;--cream:#f7f4e9;--paper:#fffdf7;--ink:#1c2b25;--muted:#718078;--line:#e6e1d2}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.9}
+header{background:linear-gradient(135deg,#0c2c26,#1d5948);color:white;padding:30px 18px 26px;text-align:center;border-bottom:4px solid var(--gold)}
+.kicker{color:#e8d5a6;font-size:13px;letter-spacing:1px}.brand{font-size:12px;color:#e8d5a6;margin-top:7px}
+h1{font-size:clamp(26px,5vw,42px);margin:6px 0}.sub{color:#dce9e0;font-size:14px}
+.wrap{max-width:900px;margin:22px auto;padding:0 14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 8px 24px #20382a0b}
+.progressline{height:7px;background:#e9e5d9;border-radius:9px;overflow:hidden;margin:10px 0}.progressline span{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 15px;background:#e9eee8;color:var(--green);font-weight:700}
+button.primary,.tab.active{background:var(--green);color:white}.tab{flex:1;min-width:135px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.section-title{font-size:20px;color:var(--green);margin:0 0 8px}
+.note{color:var(--muted);font-size:13px}
+.status{padding:11px 13px;border-radius:12px;background:#f1f3ec;color:#52645a;font-size:13px;margin:10px 0}
+.status.error{background:#fff0e9;color:#8a3d24}
+.verse{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:white}
+.vhead{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--green);font-size:13px}
+.num{background:#f1e7cc;color:#765a21;border-radius:50%;width:31px;height:31px;display:grid;place-items:center;font-weight:bold;flex:none}
+.arabic{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(23px,4vw,30px);line-height:2.15;text-align:justify;color:#173f32;margin:13px 0}
+.translation{font-size:15px;color:#34443b;line-height:2}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.controls button{font-size:13px;padding:8px 12px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
+@media(max-width:560px){.card{padding:15px}.vhead{align-items:flex-start}.tabs{display:grid;grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="kicker">سفری کوتاه در آیات نورانی قرآن</div>
+ <h1>حکمت لقمان</h1>
+ <div class="sub">آشنایی با سوره مبارکه لقمان · ۳۴ آیه</div>
+ <div class="brand">طراحی و اجرا: MMD</div>
+</header>
+<main class="wrap">
+ <section class="card">
+  <h2 class="section-title">به نام خداوند بخشنده مهربان</h2>
+  <p class="note">برای استفاده از متن آیات، ترجمه و تلاوت، اتصال اینترنت لازم است. بخش ترجمه از بخش تلاوت جدا شده تا مطالعه و شنیدن هرکدام ساده باشد.</p>
+  <div class="progressline"><span id="progress"></span></div>
+  <div class="vhead"><span id="progressText">آماده‌سازی محتوای سوره...</span><span id="loaded">۰ از ۳۴</span></div>
+  <div id="status" class="status" role="status">در حال دریافت آیات و ترجمه معتبر...</div>
+ </section>
+ <section class="card">
+  <div class="tabs">
+   <button class="tab active" data-tab="recite">۱. تلاوت عربی</button>
+   <button class="tab" data-tab="translate">۲. ترجمه فارسی</button>
+  </div>
+  <div id="recite">
+   <h2 class="section-title">تلاوت سوره لقمان</h2>
+   <p class="note">برای شنیدن تلاوت هر آیه، دکمه پخش همان آیه را بزنید.</p>
+   <div id="arabicList"></div>
+  </div>
+  <div id="translate" class="hidden">
+   <h2 class="section-title">ترجمه فارسی سوره لقمان</h2>
+   <p class="note">ترجمه هر آیه جداگانه نمایش داده می‌شود. برای شنیدن خوانش فارسی، از دکمه «شنیدن ترجمه» استفاده کنید؛ این صدا با قابلیت گفتار مرورگر ساخته می‌شود.</p>
+   <div class="controls" style="margin:10px 0 16px">
+    <label class="note" for="voiceRate">سرعت خوانش:</label>
+    <select id="voiceRate"><option value="0.85">آرام</option><option value="1" selected>معمولی</option><option value="1.15">کمی تندتر</option></select>
+   </div>
+   <div id="translationList"></div>
+  </div>
+ </section>
+ <section class="card">
+  <h2 class="section-title">درباره سوره</h2>
+  <p>سوره لقمان، سی‌ویکمین سوره قرآن کریم و دارای ۳۴ آیه است. در این سوره، پندهای لقمان به فرزندش درباره توحید، نیکی به پدر و مادر، نماز، اخلاق و فروتنی بیان شده است.</p>
+  <p class="note">متن و ترجمه هنگام بازکردن صفحه از سرویس قرآنی دریافت می‌شود؛ در صورت بازنشدن، اتصال اینترنت یا دسترسی به سرویس را بررسی کنید.</p>
+ </section>
+</main>
+<footer>حکمت لقمان · MMD</footer>
+<script>
+const $=s=>document.querySelector(s);
+const arabicList=$('#arabicList'), translationList=$('#translationList');
+const statusBox=$('#status');
+let verses=[], currentAudio=null;
+const faDigits=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function setStatus(msg,error=false){statusBox.textContent=msg;statusBox.classList.toggle('error',error)}
+function makeCard(v,mode){
+ const article=document.createElement('article');article.className='verse';
+ const head=document.createElement('div');head.className='vhead';
+ head.innerHTML=`<span style="display:flex;align-items:center;gap:9px"><span class="num">${faDigits(v.number)}</span><b>آیه ${faDigits(v.number)}</b></span><span class="note">سوره لقمان</span>`;
+ article.append(head);
+ if(mode==='arabic'){
+  const txt=document.createElement('div');txt.className='arabic';txt.textContent=v.arabic;article.append(txt);
+  const controls=document.createElement('div');controls.className='controls';
+  const play=document.createElement('button');play.className='primary';play.textContent='▶ پخش تلاوت';
+  play.onclick=()=>playAudio(v.audio,play);controls.append(play);article.append(controls);
+ }else{
+  const txt=document.createElement('p');txt.className='translation';txt.textContent=v.translation;article.append(txt);
+  const controls=document.createElement('div');controls.className='controls';
+  const speak=document.createElement('button');speak.className='primary';speak.textContent='🔊 شنیدن ترجمه';
+  speak.onclick=()=>speakPersian(v.translation);controls.append(speak);article.append(controls);
+ }
+ return article;
+}
+function playAudio(url,button){
+ if(!url){setStatus('نشانی صوت این آیه در دسترس نیست.',true);return}
+ if(currentAudio){currentAudio.pause();currentAudio=null}
+ document.querySelectorAll('#arabicList button').forEach(b=>{if(b!==button)b.textContent='▶ پخش تلاوت'});
+ const audio=new Audio(url);currentAudio=audio;button.textContent='❚❚ در حال پخش';
+ audio.onended=()=>button.textContent='▶ پخش تلاوت';
+ audio.onerror=()=>{button.textContent='▶ پخش تلاوت';setStatus('پخش صوت ممکن نشد؛ اتصال اینترنت را بررسی کنید.',true)};
+ audio.play().catch(()=>{button.textContent='▶ پخش تلاوت';setStatus('مرورگر اجازه پخش نداد؛ دوباره روی دکمه بزنید.',true)});
+}
+function speakPersian(text){
+ if(!('speechSynthesis' in window)){setStatus('مرورگر شما خوانش صوتی فارسی را پشتیبانی نمی‌کند.',true);return}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);u.lang='fa-IR';u.rate=Number($('#voiceRate').value);
+ const voices=speechSynthesis.getVoices();const fa=voices.find(v=>v.lang.toLowerCase().startsWith('fa'));if(fa)u.voice=fa;
+ speechSynthesis.speak(u);
+}
+function render(){
+ arabicList.replaceChildren();translationList.replaceChildren();
+ verses.forEach(v=>{arabicList.append(makeCard(v,'arabic'));translationList.append(makeCard(v,'translation'))});
+ $('#loaded').textContent=`${faDigits(verses.length)} از ۳۴`;
+ $('#progressText').textContent='محتوای سوره آماده است';
+ $('#progress').style.width=(verses.length/34*100)+'%';
+}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));
+ $('#recite').classList.toggle('hidden',btn.dataset.tab!=='recite');
+ $('#translate').classList.toggle('hidden',btn.dataset.tab!=='translate');
+ if(currentAudio){currentAudio.pause();currentAudio=null}
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+}));
+async function load(){
+ try{
+  const [ar,fa]=await Promise.all([
+   fetch('https://api.alquran.cloud/v1/surah/31/ar.alafasy').then(r=>{if(!r.ok)throw Error();return r.json()}),
+   fetch('https://api.alquran.cloud/v1/surah/31/fa.fooladvand').then(r=>{if(!r.ok)throw Error();return r.json()})
+  ]);
+  if(ar.code!=='200'||fa.code!=='200')throw Error('API');
+  verses=ar.data.ayahs.map((a,i)=>({number:a.numberInSurah,arabic:a.text,audio:a.audio,translation:fa.data.ayahs[i]?.text||'ترجمه این آیه دریافت نشد.'}));
+  render();setStatus('آیات، ترجمه و نشانی تلاوت با موفقیت دریافت شد.');
+ }catch(e){
+  setStatus('دریافت محتوا ناموفق بود. اینترنت را بررسی کنید و صفحه را دوباره بارگذاری کنید. اگر سایت را در شبکه محدود باز می‌کنید، ممکن است سرویس قرآنی در دسترس نباشد.',true);
+  $('#progressText').textContent='بارگذاری ناموفق';
+ }
+}
+load();
+</script>
+</body>
+</html>
