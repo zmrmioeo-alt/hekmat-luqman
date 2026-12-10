@@ -1,0 +1,21 @@
+{
+  "name": "حکمت لقمان | MMD",
+  "short_name": "حکمت لقمان",
+  "description": "آیات، ترجمه و تلاوت سوره مبارکه لقمان",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./preview.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#061512",
+  "theme_color": "#091c1a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
