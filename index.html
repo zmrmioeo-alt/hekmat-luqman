@@ -80,7 +80,7 @@ let chosen={};function chooseAnswer(q,a,el){chosen[q]=a;document.querySelectorAl
 function gradeQuiz(){let score=0;quizData.forEach((q,i)=>{if(chosen[i]===q.c)score++});document.getElementById('quizResult').innerHTML='<div class="result"><div class="score">'+score+' از '+quizData.length+'</div><h3>'+ (score===quizData.length?'آفرین! پاسخ‌هایت عالی بود.':score>=4?'بسیار خوب! پیام‌های سوره را خوب دنبال کردی.':'یک بار دیگر پنجره‌های حکمت را مرور کن.')+'</h3><p style="color:#bdcbbf">مهم‌تر از امتیاز، به‌کاربردن این حکمت‌ها در زندگی روزمره است.</p></div>'}
 let verseMode='arabic',verseData=[],activeAudio=null;
 function setVerseMode(mode){verseMode=mode;document.getElementById('showArabic').classList.toggle('active',mode==='arabic');document.getElementById('showTranslation').classList.toggle('active',mode==='translation');renderVerses()}
-function faNum(n){return String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function faNum(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 function renderVerses(){
  const box=document.getElementById('verseList');box.innerHTML='';
  verseData.forEach(v=>{
