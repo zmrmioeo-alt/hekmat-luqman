@@ -2,73 +2,34 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#091c1a"><title>حکمت لقمان | سفر در آیات نور</title>
+<meta name="theme-color" content="#091c1a"><meta name="description" content="آیات و حکمت‌های سوره لقمان همراه با تلاوت و امکان نصب روی گوشی"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حکمت لقمان"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>حکمت لقمان | سفر در آیات نور</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--night:#071715;--deep:#0b2420;--jade:#16483d;--mint:#b8d7c5;--gold:#d8b875;--ivory:#f5efdf;--muted:#a9b9ad;--glass:rgba(13,38,32,.76);--line:rgba(220,190,126,.25)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--ivory);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 12%,rgba(49,113,87,.34),transparent 42%),radial-gradient(ellipse at 10% 85%,rgba(184,137,69,.13),transparent 35%),linear-gradient(145deg,#071715,#102d26 52%,#071513)}
-#stars{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.65}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:35px 20px;position:relative;isolation:isolate;overflow:hidden}
-.hero:before,.hero:after{content:"";position:absolute;inset:8%;border:1px solid rgba(216,184,117,.18);border-radius:50%;transform:scaleX(1.45);z-index:-1;animation:halo 9s ease-in-out infinite}
-.hero:after{inset:16%;transform:scaleX(1.3);animation-delay:-4s;border-color:rgba(184,215,197,.12)}
-@keyframes halo{0%,100%{opacity:.35;transform:scale(1.05) scaleX(1.4)}50%{opacity:.9;transform:scale(1.14) scaleX(1.4)}}
-.hero-inner{max-width:850px;animation:rise 1.4s both}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
-.bism{font:34px Amiri,serif;color:#f2dfb6;margin:22px 0;text-shadow:0 0 28px #d8b87555}
-h1{font:700 clamp(46px,9vw,92px) Amiri,serif;line-height:1.35;margin:5px 0;color:#f4e8cc;text-shadow:0 8px 40px #d7b16b40}
-.hero-sub{font-size:clamp(14px,2.4vw,19px);color:#c6d7ca;margin:8px 0 25px}.ornament{color:var(--gold);font-size:24px;letter-spacing:12px;margin:12px}
-.primary,.ghost{border:1px solid var(--gold);border-radius:999px;padding:12px 25px;color:var(--night);background:linear-gradient(135deg,#e7d19c,#b88c4b);font-weight:800;box-shadow:0 8px 30px #0005;transition:.25s}
-.primary:hover,.ghost:hover{transform:translateY(-3px);box-shadow:0 12px 35px #d8b87533}.ghost{background:transparent;color:var(--ivory);box-shadow:none}
-.brand{font-size:12px;color:#c5b17e;margin-top:35px;letter-spacing:2px}
-.scrollhint{position:absolute;bottom:22px;color:#9eb3a4;font-size:12px;animation:bob 2s infinite}
-@keyframes bob{50%{transform:translateY(7px)}}@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:10px;background:rgba(5,19,17,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav a{font-size:12px;color:#c9d6cb;padding:7px 12px;border-radius:20px}.nav a:hover{background:#d8b87522;color:var(--gold)}
-.wrap{max-width:1100px;margin:auto;padding:28px 18px 70px}.section{padding:48px 0;scroll-margin-top:70px}
-.section-head{text-align:center;margin-bottom:28px}.kicker{color:var(--gold);font-size:12px;letter-spacing:2px}.section h2{font:700 clamp(28px,5vw,43px) Amiri,serif;margin:4px 0 8px;color:#f0dfb9}.lead{color:#bdcbbf;max-width:720px;margin:0 auto;font-size:14px}
-.panel{background:linear-gradient(145deg,rgba(22,62,51,.88),rgba(8,29,25,.88));border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 20px 55px #0003}
-.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.fact{padding:20px;border:1px solid #d8b8752a;border-radius:18px;background:#ffffff08}.fact strong{display:block;color:var(--gold);font:700 29px Amiri}.fact span{font-size:13px;color:#c5d2c8}
-.quote{font:26px Amiri,serif;color:#f0dfb9;text-align:center;line-height:2.1;margin:18px auto;max-width:850px}
-.wisdom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.wisdom{position:relative;text-align:right;min-height:180px;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,#153b32,#0a211d);overflow:hidden;transition:.3s}
-.wisdom:hover{transform:translateY(-5px);border-color:#d8b87588;box-shadow:0 15px 35px #0005}
-.wisdom .n{font:700 28px Amiri;color:var(--gold);opacity:.85}.wisdom h3{margin:3px 0 7px;font-size:16px;color:#f0dfb9}.wisdom p{font-size:13px;color:#bdcbbf;margin:0}.tag{display:inline-block;font-size:11px;color:#e3c98e;border:1px solid #d8b87555;border-radius:20px;padding:2px 9px;margin-top:12px}
-.verse-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px 0}.pill{border:1px solid #d8b87555;background:#ffffff08;color:#e8dfc9;border-radius:20px;padding:8px 15px;font-size:13px}.pill.active{background:#d8b875;color:#10231e}
-.verse-list{display:grid;gap:12px}.verse{background:#ffffff08;border:1px solid #d8b87524;border-radius:16px;padding:17px}.vtop{display:flex;justify-content:space-between;color:var(--gold);font-size:12px}.arabic{font:26px/2.1 Amiri,serif;text-align:center;color:#f4e8cd;margin:10px 0}.translation{font-size:14px;color:#c7d4ca}.audio{border:1px solid #d8b87566;color:#ead6a8;background:#d8b87512;border-radius:20px;padding:6px 13px;font-size:12px}
-.quiz{max-width:760px;margin:auto}.q{padding:18px 0;border-bottom:1px solid var(--line)}.q h3{font-size:16px;color:#f0dfb9}.answers{display:grid;gap:8px}.answer{border:1px solid #d8b87544;border-radius:12px;padding:10px 13px;color:#d4dfd5;background:#ffffff08;text-align:right}.answer.selected{background:#d8b87522;border-color:var(--gold)}.result{text-align:center;padding:24px}.score{font:700 50px Amiri;color:var(--gold)}
-.final{padding:65px 20px;text-align:center;border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at center,#1b493b,#071a17 70%)}
-.final p{font:26px Amiri;color:#f0dfb9;max-width:800px;margin:12px auto}.footer{text-align:center;color:#8da397;font-size:12px;padding:35px 10px}
-.reveal{opacity:0;transform:translateY(22px);transition:.7s}.reveal.visible{opacity:1;transform:none}
-.status{color:#c9d6cb;font-size:13px;text-align:center;padding:12px}
-@media(max-width:760px){.wisdom-grid{grid-template-columns:1fr 1fr}.intro-grid{grid-template-columns:1fr 1fr}.panel{padding:18px}}
-@media(max-width:520px){.wisdom-grid{grid-template-columns:1fr}.intro-grid{grid-template-columns:1fr 1fr}.hero:before{inset:12% 0}.nav{gap:2px}.nav a{padding:6px 8px;font-size:11px}.arabic{font-size:23px}.section{padding:32px 0}}
-</style>
+<style>:root{--gold:#dfc184;--ivory:#f5edda;--line:#d8b87540}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:#061512;color:var(--ivory);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 0%,#285d48,transparent 48%),radial-gradient(ellipse at 90% 90%,#805b2b30,transparent 38%),linear-gradient(145deg,#061512,#0c2921 55%,#050f0d)}#stars{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5}button{font:inherit;cursor:pointer}.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:50px 20px 70px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#b58b4820,transparent 34%)}.hero:before{content:"";position:absolute;z-index:-1;width:min(78vw,720px);height:min(78vw,720px);border:1px solid #d8b87535;border-radius:50%;box-shadow:0 0 0 22px #d8b87508,0 0 0 55px #d8b87506,0 0 100px #d8b87512;animation:turn 70s linear infinite}.hero:after{content:"";position:absolute;z-index:-1;bottom:-4px;left:-5%;width:110%;height:28%;background:linear-gradient(180deg,transparent,#061512 75%),radial-gradient(ellipse at 50% 100%,#b18a4b30,transparent 68%);clip-path:polygon(0 60%,12% 35%,22% 55%,35% 12%,48% 54%,60% 25%,72% 58%,85% 30%,100% 57%,100% 100%,0 100%)}@keyframes turn{to{transform:rotate(360deg)}}.hero-inner{max-width:900px;position:relative;animation:rise 1.2s both}.eyebrow{color:#d8c18d;letter-spacing:3px;font-size:12px}.bism{font:34px Amiri,serif;color:#f2dfb6;margin:22px 0;text-shadow:0 0 28px #d8b87555}h1{font:700 clamp(54px,10vw,112px) Amiri,serif;line-height:1.25;margin:0;color:#f8edda;text-shadow:0 5px 35px #d7b16b50}.hero-sub{font-size:clamp(14px,2.4vw,19px);color:#c6d7ca;margin:18px 0 28px}.ornament{color:var(--gold);font-size:24px;letter-spacing:12px;margin:12px}.primary,.ghost{border:1px solid var(--gold);border-radius:999px;padding:12px 27px;color:#10221c;background:linear-gradient(135deg,#f0dcae,#b88c4b);font-weight:800;box-shadow:0 8px 35px #0006;transition:.25s}.primary:hover,.ghost:hover{transform:translateY(-3px)}.ghost{background:transparent;color:var(--ivory);box-shadow:none}.brand{font-size:11px;color:#c5b17e;margin-top:35px;letter-spacing:2px}.scrollhint{position:absolute;bottom:18px;color:#9eb3a4;font-size:12px;animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(7px)}}@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:11px;background:#04110eed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav a{font-size:12px;color:#c9d6cb;padding:7px 15px;border-radius:20px}.nav a:hover{background:#d8b87522;color:var(--gold)}.wrap{max-width:1120px;margin:auto;padding:35px 22px 80px}.section{padding:62px 0;scroll-margin-top:70px}.section-head{text-align:center;margin-bottom:32px}.kicker{color:var(--gold);font-size:11px;letter-spacing:3px}.section h2{font:700 clamp(30px,5vw,47px) Amiri,serif;margin:5px 0 9px;color:#f0dfb9}.lead{color:#bdcbbf;max-width:720px;margin:auto;font-size:14px}.panel{background:linear-gradient(145deg,#163e33e0,#071915f2);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 25px 65px #0004;position:relative}.intro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:24px}.fact{padding:21px 14px;text-align:center;border:1px solid #d8b8752a;border-radius:18px;background:#ffffff08}.fact strong{display:block;color:var(--gold);font:700 32px Amiri}.fact span{font-size:12px;color:#c5d2c8}.quote{font:clamp(23px,4vw,31px) Amiri,serif;color:#f0dfb9;text-align:center;line-height:2.1;margin:18px auto;max-width:850px}.wisdom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.wisdom{position:relative;text-align:right;min-height:190px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,#173e33,#091e19);overflow:hidden;transition:.3s;box-shadow:0 10px 28px #0002}.wisdom:after{content:"۞";position:absolute;left:12px;bottom:-32px;font:100px Amiri;color:#d8b8750b}.wisdom:hover{transform:translateY(-6px);border-color:#d8b87599;box-shadow:0 18px 40px #0005}.wisdom .n{font:700 30px Amiri;color:var(--gold)}.wisdom h3{margin:3px 0 7px;font-size:16px;color:#f0dfb9}.wisdom p{font-size:13px;color:#bdcbbf;margin:0}.tag{display:inline-block;font-size:10px;color:#e3c98e;border:1px solid #d8b87555;border-radius:20px;padding:3px 11px;margin-top:13px}.verse-tools{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:15px 0 22px}.pill{border:1px solid #d8b87555;background:#ffffff08;color:#e8dfc9;border-radius:20px;padding:9px 17px;font-size:13px}.pill.active{background:#d8b875;color:#10231e}.verse-list{display:grid;gap:14px}.verse{background:#ffffff08;border:1px solid #d8b87530;border-radius:18px;padding:19px 22px}.vtop{display:flex;justify-content:space-between;color:var(--gold);font-size:12px}.arabic{font:29px/2.2 Amiri,serif;text-align:center;color:#f4e8cd;margin:12px 0}.translation{font-size:14px;color:#d2ddd3;line-height:2.2}.audio{border:1px solid #d8b87566;color:#ead6a8;background:#d8b87512;border-radius:20px;padding:7px 15px;font-size:12px}.quiz{max-width:780px;margin:auto}.q{padding:20px 0;border-bottom:1px solid var(--line)}.q h3{font-size:16px;color:#f0dfb9}.answers{display:grid;gap:9px}.answer{border:1px solid #d8b87544;border-radius:13px;padding:11px 15px;color:#d4dfd5;background:#ffffff08;text-align:right}.answer.selected{background:#d8b87522;border-color:var(--gold);color:#fff1cf}.result{text-align:center;padding:24px}.score{font:700 54px Amiri;color:var(--gold)}.final{padding:75px 22px;text-align:center;border:1px solid var(--line);border-radius:30px;background:radial-gradient(ellipse at center,#1b493b,#071a17 70%);box-shadow:0 25px 65px #0004;position:relative;overflow:hidden}.final:before{content:"۞";position:absolute;right:-20px;top:-95px;font:260px Amiri;color:#d8b8750b}.final p{font:clamp(22px,3vw,29px) Amiri;color:#f0dfb9;max-width:800px;margin:16px auto 24px}.footer{text-align:center;color:#8da397;font-size:12px;padding:35px 10px}.reveal{opacity:0;transform:translateY(22px);transition:.7s}.reveal.visible{opacity:1;transform:none}.status{color:#c9d6cb;font-size:13px;text-align:center;padding:12px}@media(max-width:800px){.wisdom-grid{grid-template-columns:repeat(2,1fr)}.intro-grid{grid-template-columns:repeat(2,1fr)}.wrap{padding-inline:16px}.section{padding:45px 0}}@media(max-width:520px){.wisdom-grid{grid-template-columns:1fr}.hero{min-height:92svh}.hero:before{width:90vw;height:90vw}.nav{gap:2px;padding:8px 4px}.nav a{padding:6px 9px;font-size:11px}.panel{padding:20px 15px}.arabic{font-size:25px}.section{padding:35px 0}.intro-grid{gap:8px}.fact{padding:15px 8px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}.mmd-seal{width:76px;height:76px;margin:0 auto 18px;border:1px solid #dfc184;border-radius:50%;display:grid;place-items:center;color:#f0d7a4;font:700 23px Georgia,serif;letter-spacing:2px;box-shadow:0 0 0 7px #dfc18412,0 0 35px #dfc18428;position:relative}.mmd-seal:before,.mmd-seal:after{content:"";position:absolute;inset:7px;border:1px solid #dfc18455;border-radius:50%}.mmd-sign{display:inline-flex;align-items:center;gap:10px;border:1px solid #dfc18455;border-radius:30px;padding:8px 17px;margin-top:22px;background:#06151288;color:#dfc184;font:700 12px Georgia,serif;letter-spacing:2px}.mmd-sign b{font:700 19px Georgia;letter-spacing:1px}.audio:disabled{opacity:.55;cursor:wait}.audio-status{font-size:11px;color:#b8c8bc;margin:8px 4px 0;min-height:20px}.install-panel{max-width:850px;margin:auto;text-align:center}.install-icon{width:78px;height:78px;border:1px solid var(--gold);border-radius:22px;margin:0 auto 15px;display:grid;place-items:center;background:linear-gradient(145deg,#244c3c,#0b211b);box-shadow:0 12px 30px #0005}.install-icon img{width:58px;height:58px}.install-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.install-step{padding:14px;border:1px solid var(--line);border-radius:16px;background:#ffffff08;font-size:12px;color:#cbd8ce}.install-step b{display:block;color:var(--gold);font-size:18px;margin-bottom:5px}.install-note{font-size:11px;color:#9eb3a4;margin-top:12px}.footer strong{color:#dfc184;letter-spacing:2px}@media(max-width:520px){.mmd-seal{width:66px;height:66px;font-size:20px}}</style>
 </head>
 <body>
 <canvas id="stars"></canvas>
 <header class="hero" id="top"><div class="hero-inner">
-<div class="eyebrow">سفری از جنس نور، اندیشه و زندگی</div>
+<div class="mmd-seal" aria-label="MMD">MMD</div><div class="eyebrow">یک تجربهٔ تعاملی قرآنی · سورهٔ سی‌ویکم</div>
 <div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-<div class="ornament">✦ ۞ ✦</div><h1>حکمت لقمان</h1>
-<p class="hero-sub">از آیات قرآن تا چراغ‌های کوچک زندگی</p>
+<div class="ornament">✦ ۞ ✦</div><h1>حکمتِ لقمان</h1>
+<p class="hero-sub">روایتی از ایمان، اندیشه و آداب زندگی؛ در پرتو آیات قرآن کریم</p>
 <button class="primary" onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})">آغاز سفر در حکمت‌ها</button>
-<div class="brand">روایتی تعاملی از سوره مبارکه لقمان · MMD</div>
+<div class="mmd-sign"><b>MMD</b><span>CREATED WITH PURPOSE</span></div><div class="brand">سورهٔ مبارکه لقمان · ۳۴ آیه</div>
 </div><div class="scrollhint">برای ادامه، به پایین بروید ↓</div></header>
-<nav class="nav"><a href="#intro">معرفی سوره</a><a href="#wisdom">۳۱ پنجره حکمت</a><a href="#verses">آیات و ترجمه</a><a href="#quiz">آزمون</a><a href="#ending">پایان سفر</a></nav>
+<nav class="nav"><a href="#intro">معرفی سوره</a><a href="#wisdom">۳۱ پنجره حکمت</a><a href="#verses">آیات و ترجمه</a><a href="#quiz">آزمون</a><a href="#install">نصب اپ</a><a href="#ending">پایان سفر</a></nav>
 <main class="wrap">
-<section class="section reveal" id="intro"><div class="section-head"><div class="kicker">CHAPTER 01 · آشنایی</div><h2>سوره‌ای برای ساختن زندگی</h2><p class="lead">سوره لقمان ما را به شنیدن پندهایی دعوت می‌کند که از ایمان آغاز می‌شوند و در رفتار روزمره معنا پیدا می‌کنند.</p></div>
+<section class="section reveal" id="intro"><div class="section-head"><div class="kicker">بخش نخست · آشنایی</div><h2>سوره‌ای برای ساختن زندگی</h2><p class="lead">سوره لقمان ما را به شنیدن پندهایی دعوت می‌کند که از ایمان آغاز می‌شوند و در رفتار روزمره معنا پیدا می‌کنند.</p></div>
 <div class="panel"><div class="quote">«وَلَقَدْ آتَيْنَا لُقْمَانَ الْحِكْمَةَ أَنِ اشْكُرْ لِلَّهِ»</div><p style="text-align:center;color:#c4d2c7">و به‌راستی به لقمان حکمت عطا کردیم که: خدا را سپاس بگزار.</p>
 <div class="intro-grid"><div class="fact"><strong>۳۱</strong><span>شماره سوره در قرآن کریم</span></div><div class="fact"><strong>۳۴</strong><span>آیه در سوره مبارکه لقمان</span></div><div class="fact"><strong>مکی</strong><span>از سوره‌های مکی قرآن</span></div><div class="fact"><strong>حکمت</strong><span>محور پندها و آموزش‌ها</span></div></div></div>
 </section>
-<section class="section reveal" id="wisdom"><div class="section-head"><div class="kicker">CHAPTER 02 · چراغ‌های راه</div><h2>۳۱ آیه، ۳۱ پنجرهٔ حکمت</h2><p class="lead">برداشت‌های کوتاه و کاربردی از پیام‌های سوره؛ هر پنجره یک دعوت برای فکر کردن و بهتر زندگی کردن است.</p></div><div class="wisdom-grid" id="wisdomGrid"></div></section>
-<section class="section reveal" id="verses"><div class="section-head"><div class="kicker">CHAPTER 03 · متن و معنا</div><h2>آیات نورانی سوره لقمان</h2><p class="lead">متن عربی، ترجمه فارسی و تلاوت هر آیه را جداگانه ببین و بشنو.</p></div>
+<section class="section reveal" id="wisdom"><div class="section-head"><div class="kicker">بخش دوم · چراغ‌های راه</div><h2>۳۱ آیه، ۳۱ پنجرهٔ حکمت</h2><p class="lead">برداشت‌های کوتاه و کاربردی از پیام‌های سوره؛ هر پنجره یک دعوت برای فکر کردن و بهتر زندگی کردن است.</p></div><div class="wisdom-grid" id="wisdomGrid"></div></section>
+<section class="section reveal" id="verses"><div class="section-head"><div class="kicker">بخش سوم · متن و معنا</div><h2>آیات نورانی سوره لقمان</h2><p class="lead">متن عربی، ترجمه فارسی و تلاوت هر آیه را جداگانه ببین و بشنو.</p></div>
 <div class="panel"><div class="verse-tools"><button class="pill active" id="showArabic" onclick="setVerseMode('arabic')">متن عربی و تلاوت</button><button class="pill" id="showTranslation" onclick="setVerseMode('translation')">ترجمه فارسی</button></div><div class="status" id="verseStatus">در حال دریافت آیات و ترجمه معتبر...</div><div class="verse-list" id="verseList"></div></div>
 </section>
-<section class="section reveal" id="quiz"><div class="section-head"><div class="kicker">CHAPTER 04 · سنجش آموخته‌ها</div><h2>آزمون حکمت</h2><p class="lead">به پرسش‌ها پاسخ بده و در پایان امتیازت را ببین.</p></div><div class="panel quiz" id="quizPanel"><div id="questions"></div><div style="text-align:center;padding-top:20px"><button class="primary" onclick="gradeQuiz()">ثبت پاسخ‌ها و دیدن نتیجه</button></div><div id="quizResult"></div></div></section>
-<section class="section reveal" id="ending"><div class="final"><div class="kicker">CHAPTER 05 · پایان سفر</div><div class="ornament">✦ ۞ ✦</div><h2 style="font:700 38px Amiri;color:#f0dfb9">حکمت، دانستنیِ تنها نیست...</h2><p>حکمت آن است که آنچه را آموخته‌ایم، در انتخاب‌ها، گفتار و رفتارمان زندگی کنیم.</p><div class="brand">حکمت لقمان · طراحی و اجرا: MMD</div><button class="ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">بازگشت به آغاز ↑</button></div></section>
-</main><footer class="footer">این اثر برای آشنایی آموزشی با سوره مبارکه لقمان تهیه شده است · MMD</footer>
+<section class="section reveal" id="quiz"><div class="section-head"><div class="kicker">بخش چهارم · سنجش آموخته‌ها</div><h2>آزمون حکمت</h2><p class="lead">به پرسش‌ها پاسخ بده و در پایان امتیازت را ببین.</p></div><div class="panel quiz" id="quizPanel"><div id="questions"></div><div style="text-align:center;padding-top:20px"><button class="primary" onclick="gradeQuiz()">ثبت پاسخ‌ها و دیدن نتیجه</button></div><div id="quizResult"></div></div></section>
+<section class="section reveal" id="install"><div class="section-head"><div class="kicker">نسخه همراه · MMD</div><h2>حکمت لقمان، روی گوشی تو</h2><p class="lead">این نسخه را روی صفحه اصلی گوشی نصب کن تا مثل یک برنامه مستقل باز شود و متن آیات حتی بدون اینترنت هم در دسترس باشد.</p></div><div class="panel install-panel"><div class="install-icon"><img src="./icon.svg" alt="نشان حکمت لقمان"></div><h3 style="color:#f0dfb9;margin:5px 0">نسخه قابل نصب وب‌اپ</h3><p style="color:#bdcbbf;font-size:13px">نصب مستقیم از مرورگر · بدون نیاز به فروشگاه برنامه‌ها</p><button class="primary" id="installButton" type="button" onclick="installApp()">نصب حکمت لقمان</button><a class="primary" href="https://github.com/zmrmioeo-alt/hekmat-luqman/releases/download/android-v1.0.0/hekmat-luqman.apk" style="display:inline-block;text-decoration:none;margin:8px">دانلود فایل APK اندروید</a><div class="install-steps"><div class="install-step"><b>۱</b>صفحه را با Chrome باز کن</div><div class="install-step"><b>۲</b>روی «نصب حکمت لقمان» بزن</div><div class="install-step"><b>۳</b>آیکن برنامه به صفحه اصلی اضافه می‌شود</div></div><div class="install-note" id="installStatus">در گوشی آیفون: از منوی اشتراک‌گذاری، گزینه Add to Home Screen را انتخاب کن. برای نصب مستقیم اندروید، فایل APK را از همین صفحه دریافت کن؛ نسخه وب‌اپ هم از مرورگر قابل نصب است.</div></div></section>\n<section class="section reveal" id="ending"><div class="final"><div class="kicker">پایان سفر</div><div class="ornament">✦ ۞ ✦</div><h2 style="font:700 38px Amiri;color:#f0dfb9">حکمت، دانستنیِ تنها نیست...</h2><p>حکمت آن است که آنچه را آموخته‌ایم، در انتخاب‌ها، گفتار و رفتارمان زندگی کنیم.</p><div class="mmd-sign"><b>MMD</b><span>حکمت لقمان</span></div><button class="ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">بازگشت به آغاز ↑</button></div></section>
+</main><footer class="footer">این اثر برای آشنایی آموزشی با سوره مبارکه لقمان تهیه شده است · <strong>MMD</strong></footer>
 <script>
 const wisdoms=[
 ["شکرگزاری","نعمت‌ها را ببین و به جای عادت‌کردن به آن‌ها، سپاسگزار باش.","آیه ۱۲"],
@@ -115,11 +76,105 @@ const quizData=[
 document.getElementById('questions').innerHTML=quizData.map((q,i)=>'<div class="q"><h3>'+String(i+1)+'. '+q.q+'</h3><div class="answers">'+q.a.map((a,j)=>'<button class="answer" data-q="'+i+'" data-a="'+j+'" onclick="chooseAnswer('+i+','+j+',this)">'+a+'</button>').join('')+'</div></div>').join('');
 let chosen={};function chooseAnswer(q,a,el){chosen[q]=a;document.querySelectorAll('[data-q="'+q+'"]').forEach(b=>b.classList.toggle('selected',b===el));document.getElementById('quizResult').innerHTML=''}
 function gradeQuiz(){let score=0;quizData.forEach((q,i)=>{if(chosen[i]===q.c)score++});document.getElementById('quizResult').innerHTML='<div class="result"><div class="score">'+score+' از '+quizData.length+'</div><h3>'+ (score===quizData.length?'آفرین! پاسخ‌هایت عالی بود.':score>=4?'بسیار خوب! پیام‌های سوره را خوب دنبال کردی.':'یک بار دیگر پنجره‌های حکمت را مرور کن.')+'</h3><p style="color:#bdcbbf">مهم‌تر از امتیاز، به‌کاربردن این حکمت‌ها در زندگی روزمره است.</p></div>'}
-let verseMode='arabic',verseData=[];function setVerseMode(mode){verseMode=mode;document.getElementById('showArabic').classList.toggle('active',mode==='arabic');document.getElementById('showTranslation').classList.toggle('active',mode==='translation');renderVerses()}
-function faNum(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
-function renderVerses(){const box=document.getElementById('verseList');box.innerHTML='';verseData.forEach(v=>{const el=document.createElement('article');el.className='verse';el.innerHTML='<div class="vtop"><b>آیه '+faNum(v.number)+'</b><span>سوره لقمان</span></div>'+(verseMode==='arabic'?'<div class="arabic"></div><button class="audio">▶ پخش تلاوت</button>':'<p class="translation"></p>');if(verseMode==='arabic'){el.querySelector('.arabic').textContent=v.arabic;el.querySelector('.audio').onclick=()=>{const a=new Audio(v.audio);a.play().catch(()=>document.getElementById('verseStatus').textContent='پخش صوت ممکن نشد؛ اتصال اینترنت را بررسی کن.')}}else{el.querySelector('.translation').textContent=v.translation;const b=document.createElement('button');b.className='audio';b.textContent='🔊 شنیدن ترجمه';b.onclick=()=>{if(!('speechSynthesis'in window))return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(v.translation);u.lang='fa-IR';let voice=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('fa'));if(voice)u.voice=voice;speechSynthesis.speak(u)};el.append(b)}box.append(el)})}
-async function loadVerses(){try{const [a,t]=await Promise.all([fetch('https://api.alquran.cloud/v1/surah/31/ar.alafasy').then(r=>r.json()),fetch('https://api.alquran.cloud/v1/surah/31/fa.fooladvand').then(r=>r.json())]);if(a.code!=='200'||t.code!=='200'||a.data.ayahs.length!==34||t.data.ayahs.length!==34)throw Error();verseData=a.data.ayahs.map((v,i)=>({number:v.numberInSurah,arabic:v.text,audio:v.audio,translation:t.data.ayahs[i].text}));document.getElementById('verseStatus').textContent='هر ۳۴ آیه و ترجمه آماده است.';renderVerses()}catch(e){document.getElementById('verseStatus').textContent='دریافت آیات ممکن نشد. اتصال اینترنت یا دسترسی به سرویس قرآنی را بررسی کن.'}}
+let verseMode='arabic',verseData=[],activeAudio=null;
+function setVerseMode(mode){verseMode=mode;document.getElementById('showArabic').classList.toggle('active',mode==='arabic');document.getElementById('showTranslation').classList.toggle('active',mode==='translation');renderVerses()}
+function faNum(n){return String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function renderVerses(){
+ const box=document.getElementById('verseList');box.innerHTML='';
+ verseData.forEach(v=>{
+  const el=document.createElement('article');el.className='verse';
+  el.innerHTML='<div class="vtop"><b>آیه '+faNum(v.numberInSurah)+'</b><span>سوره لقمان</span></div>';
+  if(verseMode==='arabic'){
+   const ar=document.createElement('div');ar.className='arabic';ar.textContent=v.arabic;el.append(ar);
+   const b=document.createElement('button');b.className='audio';b.textContent='▶ پخش تلاوت';b.type='button';
+   const status=document.createElement('div');status.className='audio-status';status.textContent='تلاوت مشاری العفاسی · برای پخش لمس کن';
+   let thisAudio=null, requestToken=0;
+   b.onclick=()=>{
+    if(thisAudio && !thisAudio.paused){thisAudio.pause();b.textContent='▶ ادامه تلاوت';status.textContent='پخش متوقف شد.';return}
+    if(activeAudio && activeAudio!==thisAudio){activeAudio.pause();activeAudio.currentTime=0}
+    const token=++requestToken;
+    b.disabled=true;b.textContent='در حال اتصال…';status.textContent='در حال آماده‌سازی فایل تلاوت…';
+    const ayah=String(v.numberInSurah).padStart(3,'0');
+    const globalNo=Number(v.globalNumber);
+    const urls=[
+     'https://everyayah.com/data/Alafasy_128kbps/031'+ayah+'.mp3',
+     'https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+globalNo+'.mp3',
+     'https://audio.globalquran.com/ar.alafasy/mp3/128kbs/'+globalNo+'.mp3'
+    ];
+    let index=0;
+    const tryNext=()=>{
+     if(token!==requestToken)return;
+     if(index>=urls.length){thisAudio=null;if(activeAudio&&activeAudio===thisAudio)activeAudio=null;b.disabled=false;b.textContent='↻ تلاش دوباره';status.textContent='هیچ‌یک از منابع صوتی پاسخ ندادند. اینترنت یا فیلترشکن مرورگر را بررسی کن.';return}
+     const url=urls[index++];status.textContent='در حال آزمایش منبع صوتی '+index+' از '+urls.length+'…';
+     const a=new Audio();a.preload='auto';thisAudio=a;activeAudio=a;
+     let failed=false;
+     const fail=()=>{if(failed)return;failed=true;if(thisAudio===a)thisAudio=null;if(activeAudio===a)activeAudio=null;tryNext()};
+     a.addEventListener('error',fail,{once:true});
+     a.addEventListener('playing',()=>{if(token!==requestToken)return;failed=true;b.disabled=false;b.textContent='❚❚ توقف تلاوت';status.textContent='تلاوت در حال پخش است · مشاری العفاسی';},{once:true});
+     a.addEventListener('ended',()=>{if(thisAudio===a)thisAudio=null;if(activeAudio===a)activeAudio=null;b.textContent='▶ پخش دوباره';status.textContent='تلاوت این آیه به پایان رسید.';});
+     a.src=url;a.load();
+     const promise=a.play();if(promise&&promise.catch)promise.catch(fail);
+    };
+    tryNext();
+   };
+   el.append(b,status);
+  }else{
+   const p=document.createElement('p');p.className='translation';p.textContent=v.translation;el.append(p);
+   const b=document.createElement('button');b.className='audio';b.textContent='🔊 شنیدن ترجمه';b.type='button';
+   const status=document.createElement('div');status.className='audio-status';
+   b.onclick=()=>{
+    if(!('speechSynthesis'in window)){status.textContent='مرورگر شما خوانش صوتی را پشتیبانی نمی‌کند.';return}
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(v.translation);u.lang='fa-IR';u.rate=.88;
+    const voice=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('fa'));if(voice)u.voice=voice;
+    u.onstart=()=>status.textContent='در حال خواندن ترجمه…';u.onend=()=>status.textContent='خواندن ترجمه پایان یافت.';u.onerror=()=>status.textContent='خوانش صوتی در این مرورگر در دسترس نیست.';
+    speechSynthesis.speak(u);
+   };el.append(b,status);
+  }
+  box.append(el);
+ });
+}
+async function loadVerses(){
+ const status=document.getElementById('verseStatus');status.textContent='در حال بارگذاری متن آیات از فایل داخلی…';
+ try{
+  const response=await fetch('./quran-data.json');
+  if(!response.ok)throw new Error('فایل داخلی آیات پیدا نشد');
+  const data=await response.json();
+  if(!Array.isArray(data.verses)||data.verses.length!==34)throw new Error('تعداد آیات معتبر نیست');
+  verseData=data.verses;
+  status.textContent='هر ۳۴ آیه و ترجمه از فایل داخلی بارگذاری شد؛ برای تلاوت، دکمه هر آیه را بزن. منبع ترجمه: مرکز ترجمه رواد.';
+  renderVerses();
+ }catch(e){
+  status.textContent='بارگذاری فایل آیات ناموفق بود. یک بار صفحه را تازه‌سازی کن.';
+  console.error('Quran data load error:',e);
+ }
+}
 loadVerses();
+
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();deferredInstallPrompt=event;
+ const b=document.getElementById('installButton');if(b)b.textContent='نصب برنامه روی گوشی';
+});
+window.addEventListener('appinstalled',()=>{
+ deferredInstallPrompt=null;
+ const st=document.getElementById('installStatus');if(st)st.textContent='برنامه با موفقیت به صفحه اصلی اضافه شد.';
+ const b=document.getElementById('installButton');if(b)b.textContent='برنامه نصب شد';
+});
+async function installApp(){
+ const st=document.getElementById('installStatus');
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const choice=await deferredInstallPrompt.userChoice;
+  st.textContent=choice&&choice.outcome==='accepted'?'درخواست نصب پذیرفته شد.':'نصب انجام نشد؛ هر زمان خواستی دوباره تلاش کن.';
+  deferredInstallPrompt=null;
+ }else{
+  st.textContent='اگر دکمه نصب نمایش داده نمی‌شود: در Chrome منوی سه‌نقطه را باز کن و «نصب برنامه» یا «افزودن به صفحه اصلی» را بزن. این نسخه وب‌اپ نصب‌شونده است و فایل APK مستقل نیست.';
+ }
+}
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err)));
+}
+
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(x=>observer.observe(x));
 const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];function resize(){canvas.width=innerWidth;canvas.height=innerHeight;stars=Array.from({length:95},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+.3,a:Math.random()*.55+.15,s:Math.random()*.008+.002}))}function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(p=>{p.a+=p.s;if(p.a>.8||p.a<.12)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(232,211,162,'+p.a+')';ctx.fill()});requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();
 </script>
