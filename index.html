@@ -78,8 +78,22 @@ const quizData=[
 document.getElementById('questions').innerHTML=quizData.map((q,i)=>'<div class="q"><h3>'+String(i+1)+'. '+q.q+'</h3><div class="answers">'+q.a.map((a,j)=>'<button class="answer" data-q="'+i+'" data-a="'+j+'" onclick="chooseAnswer('+i+','+j+',this)">'+a+'</button>').join('')+'</div></div>').join('');
 let chosen={};function chooseAnswer(q,a,el){chosen[q]=a;document.querySelectorAll('[data-q="'+q+'"]').forEach(b=>b.classList.toggle('selected',b===el));document.getElementById('quizResult').innerHTML=''}
 function gradeQuiz(){let score=0;quizData.forEach((q,i)=>{if(chosen[i]===q.c)score++});document.getElementById('quizResult').innerHTML='<div class="result"><div class="score">'+score+' از '+quizData.length+'</div><h3>'+ (score===quizData.length?'آفرین! پاسخ‌هایت عالی بود.':score>=4?'بسیار خوب! پیام‌های سوره را خوب دنبال کردی.':'یک بار دیگر پنجره‌های حکمت را مرور کن.')+'</h3><p style="color:#bdcbbf">مهم‌تر از امتیاز، به‌کاربردن این حکمت‌ها در زندگی روزمره است.</p></div>'}
-let verseMode='arabic',verseData=[],activeAudio=null;
-function setVerseMode(mode){verseMode=mode;document.getElementById('showArabic').classList.toggle('active',mode==='arabic');document.getElementById('showTranslation').classList.toggle('active',mode==='translation');renderVerses()}
+let verseMode='arabic',verseData=[],activeAudio=null,activeAudioButton=null,activeAudioStatus=null,audioRequestId=0;
+function stopActiveAudio(){
+ audioRequestId++;
+ if(activeAudio){activeAudio.pause();activeAudio.currentTime=0}
+ if(activeAudioButton){activeAudioButton.disabled=false;activeAudioButton.textContent='▶ پخش تلاوت'}
+ if(activeAudioStatus)activeAudioStatus.textContent='پخش متوقف شد.';
+ activeAudio=null;activeAudioButton=null;activeAudioStatus=null;
+}
+function setVerseMode(mode){
+ stopActiveAudio();
+ if('speechSynthesis'in window)speechSynthesis.cancel();
+ verseMode=mode;
+ document.getElementById('showArabic').classList.toggle('active',mode==='arabic');
+ document.getElementById('showTranslation').classList.toggle('active',mode==='translation');
+ renderVerses();
+}
 function faNum(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 function renderVerses(){
  const box=document.getElementById('verseList');box.innerHTML='';
@@ -90,11 +104,17 @@ function renderVerses(){
    const ar=document.createElement('div');ar.className='arabic';ar.textContent=v.arabic;el.append(ar);
    const b=document.createElement('button');b.className='audio';b.textContent='▶ پخش تلاوت';b.type='button';
    const status=document.createElement('div');status.className='audio-status';status.textContent='تلاوت مشاری العفاسی · برای پخش لمس کن';
-   let thisAudio=null, requestToken=0;
+   let thisAudio=null;
    b.onclick=()=>{
-    if(thisAudio && !thisAudio.paused){thisAudio.pause();b.textContent='▶ ادامه تلاوت';status.textContent='پخش متوقف شد.';return}
-    if(activeAudio && activeAudio!==thisAudio){activeAudio.pause();activeAudio.currentTime=0}
-    const token=++requestToken;
+    if(thisAudio && !thisAudio.paused){
+     thisAudio.pause();b.textContent='▶ ادامه تلاوت';status.textContent='پخش متوقف شد.';return;
+    }
+    if(thisAudio && thisAudio.paused && activeAudio===thisAudio){
+     thisAudio.play().then(()=>{b.textContent='❚❚ توقف تلاوت';status.textContent='تلاوت در حال پخش است · مشاری العفاسی'}).catch(()=>{status.textContent='ادامه پخش ممکن نشد؛ دوباره تلاش کن.'});
+     return;
+    }
+    if(activeAudio && activeAudio!==thisAudio)stopActiveAudio();
+    const token=++audioRequestId;
     b.disabled=true;b.textContent='در حال اتصال…';status.textContent='در حال آماده‌سازی فایل تلاوت…';
     const ayah=String(v.numberInSurah).padStart(3,'0');
     const globalNo=Number(v.globalNumber);
@@ -105,15 +125,38 @@ function renderVerses(){
     ];
     let index=0;
     const tryNext=()=>{
-     if(token!==requestToken)return;
-     if(index>=urls.length){thisAudio=null;if(activeAudio&&activeAudio===thisAudio)activeAudio=null;b.disabled=false;b.textContent='↻ تلاش دوباره';status.textContent='هیچ‌یک از منابع صوتی پاسخ ندادند. اینترنت یا فیلترشکن مرورگر را بررسی کن.';return}
+     if(token!==audioRequestId)return;
+     if(index>=urls.length){
+      if(activeAudio===thisAudio)activeAudio=null;
+      thisAudio=null;activeAudioButton=null;activeAudioStatus=null;
+      b.disabled=false;b.textContent='↻ تلاش دوباره';
+      status.textContent='هیچ‌یک از منابع صوتی پاسخ ندادند. اتصال اینترنت را بررسی کن.';
+      return;
+     }
      const url=urls[index++];status.textContent='در حال آزمایش منبع صوتی '+index+' از '+urls.length+'…';
-     const a=new Audio();a.preload='auto';thisAudio=a;activeAudio=a;
+     const a=new Audio();a.preload='auto';thisAudio=a;activeAudio=a;activeAudioButton=b;activeAudioStatus=status;
      let failed=false;
-     const fail=()=>{if(failed)return;failed=true;if(thisAudio===a)thisAudio=null;if(activeAudio===a)activeAudio=null;tryNext()};
+     const fail=()=>{
+      if(failed)return;failed=true;
+      if(token!==audioRequestId)return;
+      if(activeAudio===a)activeAudio=null;
+      if(thisAudio===a)thisAudio=null;
+      tryNext();
+     };
      a.addEventListener('error',fail,{once:true});
-     a.addEventListener('playing',()=>{if(token!==requestToken)return;failed=true;b.disabled=false;b.textContent='❚❚ توقف تلاوت';status.textContent='تلاوت در حال پخش است · مشاری العفاسی';},{once:true});
-     a.addEventListener('ended',()=>{if(thisAudio===a)thisAudio=null;if(activeAudio===a)activeAudio=null;b.textContent='▶ پخش دوباره';status.textContent='تلاوت این آیه به پایان رسید.';});
+     a.addEventListener('playing',()=>{
+      if(token!==audioRequestId)return;
+      failed=true;b.disabled=false;b.textContent='❚❚ توقف تلاوت';
+      status.textContent='تلاوت در حال پخش است · مشاری العفاسی';
+     },{once:true});
+     a.addEventListener('ended',()=>{
+      if(token!==audioRequestId)return;
+      if(thisAudio===a)thisAudio=null;
+      if(activeAudio===a)activeAudio=null;
+      if(activeAudioButton===b)activeAudioButton=null;
+      if(activeAudioStatus===status)activeAudioStatus=null;
+      b.disabled=false;b.textContent='▶ پخش دوباره';status.textContent='تلاوت این آیه به پایان رسید.';
+     });
      a.src=url;a.load();
      const promise=a.play();if(promise&&promise.catch)promise.catch(fail);
     };
@@ -126,35 +169,18 @@ function renderVerses(){
    const status=document.createElement('div');status.className='audio-status';
    b.onclick=()=>{
     if(!('speechSynthesis'in window)){status.textContent='مرورگر شما خوانش صوتی را پشتیبانی نمی‌کند.';return}
-    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(v.translation);u.lang='fa-IR';u.rate=.88;
+    stopActiveAudio();speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(v.translation);u.lang='fa-IR';u.rate=.88;
     const voice=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('fa'));if(voice)u.voice=voice;
-    u.onstart=()=>status.textContent='در حال خواندن ترجمه…';u.onend=()=>status.textContent='خواندن ترجمه پایان یافت.';u.onerror=()=>status.textContent='خوانش صوتی در این مرورگر در دسترس نیست.';
+    u.onstart=()=>status.textContent='در حال خواندن ترجمه…';
+    u.onend=()=>status.textContent='خواندن ترجمه پایان یافت.';
+    u.onerror=()=>status.textContent='خوانش صوتی در این مرورگر در دسترس نیست.';
     speechSynthesis.speak(u);
    };el.append(b,status);
   }
   box.append(el);
  });
 }
-function setupAudioSection(){
- const select=document.getElementById('audioAyah');
- const player=document.getElementById('surahAudio');
- const status=document.getElementById('audioSectionStatus');
- if(!select||!player||!verseData.length)return;
- select.innerHTML=verseData.map(v=>'<option value="'+v.numberInSurah+'">آیه '+faNum(v.numberInSurah)+'</option>').join('');
- const load=()=>{
-  const n=String(Number(select.value)).padStart(3,'0');
-  player.pause();player.removeAttribute('src');player.load();
-  player.src='https://everyayah.com/data/Alafasy_128kbps/031'+n+'.mp3';
-  player.load();
-  status.textContent='تلاوت آیه '+faNum(Number(select.value))+' آمادهٔ پخش است.';
- };
- select.addEventListener('change',load);
- player.addEventListener('error',()=>{status.textContent='فایل صوتی بارگذاری نشد؛ اتصال اینترنت یا دسترسی به منبع صوتی را بررسی کن.'});
- player.addEventListener('playing',()=>{status.textContent='در حال پخش تلاوت آیه '+faNum(Number(select.value))+' · مشاری العفاسی'});
- player.addEventListener('ended',()=>{status.textContent='تلاوت این آیه به پایان رسید.'});
- load();
-}
-
 async function loadVerses(){
  const status=document.getElementById('verseStatus');status.textContent='در حال بارگذاری متن آیات از فایل داخلی…';
  try{
