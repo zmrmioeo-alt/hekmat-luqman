@@ -163,6 +163,7 @@ function setupAudioSection(){
   verseData=data.verses;
   status.textContent='هر ۳۴ آیه و ترجمه از فایل داخلی بارگذاری شد؛ برای تلاوت، دکمه هر آیه را بزن. منبع ترجمه: مرکز ترجمه رواد.';
   renderVerses();
+  setupAudioSection();
  }catch(e){
   status.textContent='بارگذاری فایل آیات ناموفق بود. یک بار صفحه را تازه‌سازی کن.';
   console.error('Quran data load error:',e);
