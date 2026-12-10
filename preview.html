@@ -149,6 +149,32 @@ async function loadVerses(){
  }
 }
 loadVerses();
+
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();deferredInstallPrompt=event;
+ const b=document.getElementById('installButton');if(b)b.textContent='نصب برنامه روی گوشی';
+});
+window.addEventListener('appinstalled',()=>{
+ deferredInstallPrompt=null;
+ const st=document.getElementById('installStatus');if(st)st.textContent='برنامه با موفقیت به صفحه اصلی اضافه شد.';
+ const b=document.getElementById('installButton');if(b)b.textContent='برنامه نصب شد';
+});
+async function installApp(){
+ const st=document.getElementById('installStatus');
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const choice=await deferredInstallPrompt.userChoice;
+  st.textContent=choice&&choice.outcome==='accepted'?'درخواست نصب پذیرفته شد.':'نصب انجام نشد؛ هر زمان خواستی دوباره تلاش کن.';
+  deferredInstallPrompt=null;
+ }else{
+  st.textContent='اگر دکمه نصب نمایش داده نمی‌شود: در Chrome منوی سه‌نقطه را باز کن و «نصب برنامه» یا «افزودن به صفحه اصلی» را بزن. این نسخه وب‌اپ نصب‌شونده است و فایل APK مستقل نیست.';
+ }
+}
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err)));
+}
+
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(x=>observer.observe(x));
 const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];function resize(){canvas.width=innerWidth;canvas.height=innerHeight;stars=Array.from({length:95},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+.3,a:Math.random()*.55+.15,s:Math.random()*.008+.002}))}function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(p=>{p.a+=p.s;if(p.a>.8||p.a<.12)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(232,211,162,'+p.a+')';ctx.fill()});requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();
 </script>
