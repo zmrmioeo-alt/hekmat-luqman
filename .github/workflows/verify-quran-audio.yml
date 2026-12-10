@@ -1,0 +1,27 @@
+name: Verify Quran recitation audio
+on:
+  push:
+    branches: [main]
+    paths:
+      - "preview.html"
+      - ".github/workflows/verify-quran-audio.yml"
+  workflow_dispatch:
+jobs:
+  verify-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check recitation audio mirrors
+        shell: bash
+        run: |
+          set -euo pipefail
+          check_audio() {
+            local url="$1"
+            local file="/tmp/audio-${RANDOM}.mp3"
+            echo "Checking: $url"
+            curl --fail --location --silent --show-error --max-time 45 --range 0-4095 "$url" --output "$file"
+            test "$(wc -c < "$file")" -gt 1000
+            echo "OK: received audio bytes ($(wc -c < "$file"))"
+          }
+          check_audio "https://everyayah.com/data/Alafasy_128kbps/031001.mp3"
+          check_audio "https://cdn.islamic.network/quran/audio/128/ar.alafasy/411.mp3"
+          check_audio "https://audio.globalquran.com/ar.alafasy/mp3/128kbs/411.mp3"
