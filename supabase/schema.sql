@@ -168,8 +168,8 @@ create policy "signed-in users create orgs" on public.organizations for insert t
 create policy "org creator updates org" on public.organizations for update to authenticated using (created_by = (select auth.uid())) with check (created_by = (select auth.uid()));
 create policy "org creator deletes org" on public.organizations for delete to authenticated using (created_by = (select auth.uid()));
 
-create policy "memberships visible to self or org creator" on public.organization_members for select to authenticated using (user_id = (select auth.uid()) or exists (select 1 from public.organizations o where o.id = organization_id and o.created_by = (select auth.uid())));
-create policy "users join as themselves" on public.organization_members for insert to authenticated with check (user_id = (select auth.uid()) and role = 'member');
+create policy "users read own memberships" on public.organization_members for select to authenticated using (user_id = (select auth.uid()));
+create policy "users join public orgs as members" on public.organization_members for insert to authenticated with check (user_id = (select auth.uid()) and role = 'member' and exists (select 1 from public.organizations o where o.id = organization_id and o.is_public = true));
 create policy "users leave own membership" on public.organization_members for delete to authenticated using (user_id = (select auth.uid()));
 
 create policy "published campaigns readable" on public.campaigns for select to authenticated using (status = 'published' or created_by = (select auth.uid()));
@@ -197,8 +197,8 @@ create policy "channel creator creates" on public.channels for insert to authent
 create policy "channel creator updates" on public.channels for update to authenticated using (created_by = (select auth.uid())) with check (created_by = (select auth.uid()));
 create policy "channel creator deletes" on public.channels for delete to authenticated using (created_by = (select auth.uid()));
 
-create policy "channel members visible to channel members" on public.channel_members for select to authenticated using (user_id = (select auth.uid()) or exists (select 1 from public.channel_members mine where mine.channel_id = channel_id and mine.user_id = (select auth.uid())));
-create policy "users add themselves to channels" on public.channel_members for insert to authenticated with check (user_id = (select auth.uid()));
+create policy "users read own channel memberships" on public.channel_members for select to authenticated using (user_id = (select auth.uid()));
+create policy "users join public channels" on public.channel_members for insert to authenticated with check (user_id = (select auth.uid()) and exists (select 1 from public.channels c where c.id = channel_id and (not c.is_private or c.created_by = (select auth.uid()))));
 create policy "users leave channels" on public.channel_members for delete to authenticated using (user_id = (select auth.uid()));
 
 create policy "messages readable by channel members" on public.messages for select to authenticated using (exists (select 1 from public.channel_members cm where cm.channel_id = channel_id and cm.user_id = (select auth.uid())) or exists (select 1 from public.channels c where c.id = channel_id and not c.is_private));
