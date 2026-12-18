@@ -111,6 +111,16 @@ export default function CommunityHub() {
             <div><p className="hub-eyebrow">یادگیری · تدبر · همراهی</p><h2>سلام، {profile.name} 👋</h2><p>به فضای قرآنی MMD خوش آمدی. اینجا برای آموختن و به اشتراک گذاشتن نکته‌های خوب کنار هم هستیم.</p><div className="hub-welcome-actions"><button onClick={() => setTab("explore")}>رفتن به اکسپلور ←</button><Link href="/quran/luqman">مطالعه سوره لقمان</Link></div></div>
             <div className="hub-welcome-symbol">۞</div>
           </section>
+          <section className="hub-quran-feature">
+            <div className="hub-quran-feature-copy">
+              <span className="hub-quran-kicker">بخش اصلی پلتفرم</span>
+              <h2>قرآن را بخوان، بشنو و دنبال کن</h2>
+              <p>متن کامل سوره لقمان، ترجمه فارسی آیه‌به‌آیه، تلاوت مشاری العفاسی و پخش پیوسته در یک صفحه.</p>
+              <div className="hub-quran-points"><span>۳۴ آیه</span><span>ترجمه فارسی</span><span>پخش آیه‌به‌آیه</span></div>
+              <Link href="/quran/luqman" className="hub-quran-open">ورود به قرآن و تلاوت <span>←</span></Link>
+            </div>
+            <div className="hub-quran-verse" aria-hidden="true"><span>آیهٔ ۱۲ · سورهٔ لقمان</span><strong>وَلَقَدْ آتَيْنَا لُقْمَانَ الْحِكْمَةَ</strong><small>و به‌راستی به لقمان حکمت عطا کردیم.</small></div>
+          </section>
           <div className="hub-stat-grid"><article><span>مطالب جامعه</span><b>{posts.length.toLocaleString("fa-IR")}</b><small>پست‌های قابل مشاهده</small></article><article><span>پسندهای من</span><b>{likedCount.toLocaleString("fa-IR")}</b><small>مطالبی که پسندیده‌ام</small></article><article><span>نوشته‌های من</span><b>{myPosts.length.toLocaleString("fa-IR")}</b><small>مشارکت‌های شما</small></article></div>
           <div className="hub-section-head"><div><p className="hub-eyebrow">COMMUNITY FEED</p><h2>تازه‌های جامعه</h2></div><button onClick={() => setTab("explore")}>مشاهده همه ←</button></div>
           <div className="hub-feed">{visiblePosts.slice(0, 2).map(p => <PostCard key={p.id} post={p} me={profile.username} onLike={toggleLike} onSave={toggleSave} comment={commentDrafts[p.id] || ""} setComment={v => setCommentDrafts(x => ({ ...x, [p.id]: v }))} onComment={e => addComment(e, p.id)} avatar={avatar} />)}</div>

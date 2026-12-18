@@ -21,3 +21,40 @@
 .hub-apk-link{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:10px;border:1px solid #a4f05b66;background:#a4f05b12;color:#d2ff9b;font:700 10px var(--font)}
 .hub-apk-link:hover{background:#a4f05b;color:#15200e}
 @media(max-width:560px){.hub-apk-link{padding:7px 9px;font-size:9px}}
+
+
+/* Quran-first home card and clearer reader controls */
+.hub-quran-feature{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center;margin:22px 0 30px;padding:26px;border:1px solid #a4f05b44;border-radius:22px;background:linear-gradient(120deg,#1a2a3c,#152333 58%,#172b2c);overflow:hidden}
+.hub-quran-kicker{display:inline-flex;padding:5px 10px;border:1px solid #a4f05b55;border-radius:30px;color:#c9f99a;font-size:10px}
+.hub-quran-feature h2{font-size:23px;margin:12px 0 5px;color:#f2f6ec}
+.hub-quran-feature-copy>p{max-width:510px;color:#aab8c7;font-size:12px;margin:0}
+.hub-quran-points{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.hub-quran-points span{padding:5px 9px;border-radius:8px;background:#a4f05b12;color:#d4f8ad;font-size:10px}
+.hub-quran-open{display:inline-flex;gap:18px;align-items:center;padding:10px 15px;border-radius:10px;background:linear-gradient(110deg,#a4f05b,#d2ff9b);color:#15200e;font-size:12px;font-weight:800}
+.hub-quran-verse{min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:18px;border:1px solid #ffffff16;border-radius:16px;background:radial-gradient(circle at center,#a4f05b16,transparent 70%),#ffffff05;text-align:center}
+.hub-quran-verse span{font-size:10px;color:#a4f05b}
+.hub-quran-verse strong{font:700 25px/1.9 Amiri,serif;color:#f7f1df}
+.hub-quran-verse small{font-size:11px;color:#aab8c7}
+.reader-panel{max-width:940px;margin:0 auto 16px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#172437,#111a28)}
+.reader-player-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}
+.reader-player-heading>div{display:flex;align-items:center;gap:12px}
+.reader-player-heading strong,.reader-player-heading small{display:block}
+.reader-player-heading strong{font-size:14px}
+.reader-player-heading small{font-size:10px;color:var(--muted)}
+.reader-live-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#a4f05b16;color:#b9f77e;font-size:23px}
+.reader-select-label{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px}
+.reader-select-label select{max-width:220px;border:1px solid var(--line);border-radius:9px;padding:8px;background:#0c1522;color:var(--cream);font:inherit;font-size:11px}
+.reader-panel audio{display:block;width:100%;height:42px}
+.reader-player-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.reader-player-actions button{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#ffffff08;color:var(--cream);font-size:11px}
+.reader-player-actions .reader-primary-action{background:linear-gradient(110deg,#a4f05b,#d2ff9b);border-color:#a4f05b;color:#15200e;font-weight:800}
+.reader-check{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px;margin-right:6px}
+.reader-check input{accent-color:#a4f05b}
+.reader-status{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+.reader-status span:last-child{color:#b9f77e}
+.reader-tools-panel{display:flex;align-items:center;gap:14px}
+.reader-tools-panel .search-field{flex:1}
+.verse-translation{padding:12px 14px;border-right:2px solid #a4f05b66;background:#a4f05b08;border-radius:8px}
+.verse-translation>span{font-size:10px;color:#b9f77e}
+.verse-translation .translation-text{margin-top:5px}
+@media(max-width:680px){.hub-quran-feature{grid-template-columns:1fr;padding:19px}.hub-quran-verse{min-height:125px}.hub-quran-verse strong{font-size:22px}.reader-player-heading{align-items:flex-start;flex-direction:column}.reader-select-label{width:100%;justify-content:space-between}.reader-select-label select{flex:1;max-width:none}.reader-status{flex-direction:column}.reader-tools-panel{align-items:stretch;flex-direction:column}.reader-tools-panel .font-tools{justify-content:flex-end}}

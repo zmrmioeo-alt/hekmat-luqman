@@ -2,13 +2,20 @@
 "use client";
 
 import Link from "next/link";
-
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type SyntheticEvent } from "react";
 import quranData from "../../../quran-data.json";
 
 type Verse = { numberInSurah: number; globalNumber: number; arabic: string; translation: string };
 const verses = (quranData as { verses: Verse[] }).verses;
-const audioUrl = (n: number) => `https://everyayah.com/data/Alafasy_128kbps/031${String(n).padStart(3, "0")}.mp3`;
+const reciters = [
+  { id: "Alafasy_128kbps", name: "مشاری العفاسی · کیفیت ۱۲۸" },
+  { id: "Husary_128kbps", name: "محمود خلیل الحصری · کیفیت ۱۲۸" },
+  { id: "Ghamadi_40kbps", name: "سعد الغامدی · کیفیت ۴۰" }
+];
+const audioUrl = (reciter: string, n: number) =>
+  "https://everyayah.com/data/" + reciter + "/031" + String(n).padStart(3, "0") + ".mp3";
+const mirrorAudioUrl = (n: number) =>
+  "https://the-quran-project.github.io/Quran-Audio/Data/1/31_" + n + ".mp3";
 
 export default function LuqmanReader() {
   const [query, setQuery] = useState("");
@@ -17,6 +24,10 @@ export default function LuqmanReader() {
   const [bookmarksLoaded, setBookmarksLoaded] = useState(false);
   const [activeVerse, setActiveVerse] = useState<number | null>(null);
   const [playingAll, setPlayingAll] = useState(false);
+  const [repeatVerse, setRepeatVerse] = useState(false);
+  const [showTranslation, setShowTranslation] = useState(true);
+  const [reciter, setReciter] = useState(reciters[0].id);
+  const [audioError, setAudioError] = useState("");
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
@@ -26,14 +37,14 @@ export default function LuqmanReader() {
         const parsed: unknown = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.every(n => Number.isInteger(n) && n >= 1 && n <= 34)) setBookmarks(parsed);
       }
-    } catch { /* Local storage may be disabled; bookmarks remain available for this session. */ }
+    } catch { /* Bookmarks remain available for this session. */ }
     setBookmarksLoaded(true);
   }, []);
 
   useEffect(() => {
     if (bookmarksLoaded) {
       try { window.localStorage.setItem("mmd-luqman-bookmarks", JSON.stringify(bookmarks)); }
-      catch { /* Continue without persistence when storage is unavailable. */ }
+      catch { /* Continue without storage. */ }
     }
   }, [bookmarks, bookmarksLoaded]);
 
@@ -43,32 +54,55 @@ export default function LuqmanReader() {
     return verses.filter(v => String(v.numberInSurah).includes(term) || v.arabic.includes(term) || v.translation.includes(term));
   }, [query]);
 
-  function playVerse(number: number) {
+  function startVerse(number: number, sequence: boolean) {
     const audio = audioRef.current;
     if (!audio) return;
+    audio.dataset.fallbackTried = "";
+    setAudioError("");
     setActiveVerse(number);
-    setPlayingAll(false);
-    audio.src = audioUrl(number);
-    void audio.play().catch(() => setActiveVerse(null));
-  }
-
-  function playSequence(number: number) {
-    const audio = audioRef.current;
-    if (!audio) return;
-    setActiveVerse(number);
-    setPlayingAll(true);
-    audio.src = audioUrl(number);
-    void audio.play().catch(() => setPlayingAll(false));
+    setPlayingAll(sequence);
+    audio.src = audioUrl(reciter, number);
+    audio.load();
+    void audio.play().catch(() => setAudioError("اگر پخش شروع نشد، دوباره دکمهٔ تلاوت را بزن یا اتصال اینترنت را بررسی کن."));
   }
 
   function handleEnded() {
-    if (!playingAll || activeVerse === null) return;
-    if (activeVerse < 34) playSequence(activeVerse + 1);
-    else { setPlayingAll(false); setActiveVerse(null); }
+    if (activeVerse === null) return;
+    if (playingAll && activeVerse < 34) {
+      startVerse(activeVerse + 1, true);
+    } else if (repeatVerse) {
+      startVerse(activeVerse, false);
+    } else {
+      setPlayingAll(false);
+      setActiveVerse(null);
+    }
+  }
+
+  function handleAudioError(event: SyntheticEvent<HTMLAudioElement>) {
+    const audio = event.currentTarget;
+    if (!audio.dataset.fallbackTried && reciter === reciters[0].id && activeVerse !== null) {
+      audio.dataset.fallbackTried = "yes";
+      audio.src = mirrorAudioUrl(activeVerse);
+      audio.load();
+      void audio.play().catch(() => setAudioError("این فایل صوتی در دسترس نیست؛ اتصال اینترنت را بررسی کن."));
+      return;
+    }
+    setAudioError("پخش صوت از منبع فعلی ممکن نشد. اتصال اینترنت را بررسی کن.");
+    setPlayingAll(false);
+  }
+
+  function stopAudio() {
+    const audio = audioRef.current;
+    if (audio) { audio.pause(); audio.currentTime = 0; }
+    setPlayingAll(false);
+    setActiveVerse(null);
+    setAudioError("");
   }
 
   function toggleBookmark(number: number) {
-    setBookmarks(current => current.includes(number) ? current.filter(n => n !== number) : [...current, number].sort((a,b) => a-b));
+    setBookmarks(current => current.includes(number)
+      ? current.filter(n => n !== number)
+      : [...current, number].sort((a, b) => a - b));
   }
 
   return (
@@ -77,58 +111,71 @@ export default function LuqmanReader() {
         <Link className="brand" href="/">MMD <span>قرآن و تلاوت</span></Link>
         <Link className="back-link" href="/">بازگشت به خانه</Link>
       </header>
+
       <section className="reader-intro">
-        <p className="eyebrow">سوره سی‌ویکم قرآن کریم</p>
+        <p className="eyebrow">متن · ترجمه · تلاوت</p>
         <h1>سوره مبارکه <em>لقمان</em></h1>
-        <p>۳۴ آیه · متن عربی عثمانی · ترجمه فارسی با ذکر منبع</p>
+        <p>۳۴ آیه · متن عربی · ترجمهٔ فارسی آیه‌به‌آیه · تلاوت صوتی</p>
       </section>
-      <section className="reader-panel" aria-label="ابزارهای مطالعه">
-        <div className="reader-tools">
-          <label className="search-field">
-            <span className="sr-only">جست‌وجو در آیات</span>
-            <input value={query} onChange={e => setQuery(e.target.value)} placeholder="جست‌وجو در متن عربی، ترجمه یا شماره آیه…" />
+
+      <section className="reader-panel" aria-label="پخش و تنظیمات مطالعه">
+        <div className="reader-player-heading">
+          <div><span className="reader-live-mark">۞</span><div><strong>پخش تلاوت قرآن</strong><small>تلاوت آیه‌ای یا پیوستهٔ سوره</small></div></div>
+          <label className="reader-select-label">انتخاب قاری
+            <select value={reciter} onChange={e => setReciter(e.target.value)}>
+              {reciters.map(item => <option value={item.id} key={item.id}>{item.name}</option>)}
+            </select>
           </label>
-          <div className="font-tools">
-            <button type="button" onClick={() => setFontSize(v => Math.max(22, v - 2))} aria-label="کوچک کردن متن">A−</button>
-            <span>اندازه متن</span>
-            <button type="button" onClick={() => setFontSize(v => Math.min(46, v + 2))} aria-label="بزرگ کردن متن">A+</button>
-          </div>
         </div>
-        <div className="audio-player">
-          <div><strong>تلاوت مشاری العفاسی</strong><small>پخش آیه انتخاب‌شده یا ادامه سوره</small></div>
-          <audio ref={audioRef} controls preload="none" onEnded={handleEnded} aria-label="پخش تلاوت آیات" />
-          <div className="audio-actions">
-            <button type="button" onClick={() => playSequence(1)}>پخش سوره از ابتدا</button>
-            <button type="button" onClick={() => { audioRef.current?.pause(); setPlayingAll(false); }}>توقف ادامه خودکار</button>
-          </div>
+
+        <audio ref={audioRef} controls preload="none" onEnded={handleEnded} onError={handleAudioError} aria-label="پخش صوت تلاوت قرآن" />
+        <div className="reader-player-actions">
+          <button type="button" className="reader-primary-action" onClick={() => startVerse(1, true)}>▶ پخش کل سوره</button>
+          <button type="button" onClick={stopAudio}>■ توقف</button>
+          <label className="reader-check"><input type="checkbox" checked={repeatVerse} onChange={e => setRepeatVerse(e.target.checked)} /> تکرار آیه</label>
+          <label className="reader-check"><input type="checkbox" checked={showTranslation} onChange={e => setShowTranslation(e.target.checked)} /> نمایش ترجمه</label>
         </div>
         <div className="reader-status" aria-live="polite">
-          {activeVerse ? `در حال پخش آیه ${activeVerse}` : "برای شنیدن هر آیه، گزینه تلاوت همان آیه را انتخاب کن."}
-          <span>{bookmarks.length} نشانک در این مرورگر</span>
+          <span>{audioError || (activeVerse ? "در حال پخش آیه " + activeVerse.toLocaleString("fa-IR") : "برای شنیدن هر آیه، دکمهٔ تلاوت همان آیه را بزن.")}</span>
+          <span>{bookmarks.length.toLocaleString("fa-IR")} نشانک ذخیره‌شده</span>
         </div>
       </section>
+
+      <section className="reader-panel reader-tools-panel" aria-label="ابزارهای مطالعه">
+        <label className="search-field">
+          <span className="sr-only">جست‌وجو در آیات</span>
+          <input value={query} onChange={e => setQuery(e.target.value)} placeholder="جست‌وجو در متن عربی، ترجمه یا شماره آیه…" />
+        </label>
+        <div className="font-tools">
+          <button type="button" onClick={() => setFontSize(v => Math.max(22, v - 2))} aria-label="کوچک کردن متن">A−</button>
+          <span>اندازه متن</span>
+          <button type="button" onClick={() => setFontSize(v => Math.min(46, v + 2))} aria-label="بزرگ کردن متن">A+</button>
+        </div>
+      </section>
+
       <section className="verses-list" aria-label="آیات سوره لقمان">
         {visibleVerses.map(verse => (
-          <article className={activeVerse === verse.numberInSurah ? "verse-card verse-active" : "verse-card"} key={verse.numberInSurah} id={`verse-${verse.numberInSurah}`}>
-            <div className="verse-meta"><span>آیه {verse.numberInSurah}</span><span>شماره در قرآن: {verse.globalNumber}</span></div>
+          <article className={activeVerse === verse.numberInSurah ? "verse-card verse-active" : "verse-card"} key={verse.numberInSurah} id={"verse-" + verse.numberInSurah}>
+            <div className="verse-meta"><span>آیه {verse.numberInSurah.toLocaleString("fa-IR")}</span><span>شماره در قرآن: {verse.globalNumber.toLocaleString("fa-IR")}</span></div>
             <p className="arabic-text" style={{ fontSize }}>{verse.arabic}</p>
-            <p className="translation-text">{verse.translation}</p>
+            {showTranslation && <div className="verse-translation"><span>ترجمهٔ فارسی</span><p className="translation-text">{verse.translation}</p></div>}
             <div className="verse-actions">
-              <button type="button" onClick={() => playVerse(verse.numberInSurah)}>▶ تلاوت آیه</button>
+              <button type="button" onClick={() => startVerse(verse.numberInSurah, false)}>▶ تلاوت این آیه</button>
               <button type="button" onClick={() => toggleBookmark(verse.numberInSurah)} aria-pressed={bookmarks.includes(verse.numberInSurah)}>
                 {bookmarks.includes(verse.numberInSurah) ? "★ نشان‌شده" : "☆ نشانک"}
               </button>
-              <button type="button" onClick={() => navigator.clipboard?.writeText(verse.arabic + "\n" + verse.translation)}>کپی آیه</button>
+              <button type="button" onClick={() => void navigator.clipboard?.writeText(verse.arabic + "\n" + verse.translation)}>کپی آیه و ترجمه</button>
             </div>
           </article>
         ))}
         {visibleVerses.length === 0 && <p className="empty-state">آیه‌ای با این عبارت پیدا نشد.</p>}
       </section>
+
       <footer className="reader-sources">
-        <strong>منابع و انتساب</strong>
-        <p>متن عربی: متن عثمانی قرآن، منبع Tanzil (از طریق quran-json). ترجمه فارسی: QuranEnc، ترجمه مرکز ترجمه روواد، نسخه ۱.۱.۳.</p>
-        <p>صوت: EveryAyah، قاری مشاری العفاسی. شرایط مجوز و استفاده عمومی از صوت باید پیش از انتشار نهایی بررسی شود.</p>
-        <p>نشانک‌های این نسخه فقط در همین مرورگر نگهداری می‌شوند و هنوز به حساب کاربری متصل نیستند.</p>
+        <strong>منابع</strong>
+        <p>متن عربی: متن عثمانی قرآن، منبع Tanzil از طریق quran-json. ترجمهٔ فارسی: QuranEnc، ترجمهٔ مرکز ترجمهٔ روواد، نسخهٔ ۱.۱.۳.</p>
+        <p>صوت: تلاوت مشاری العفاسی، محمود خلیل الحصری و سعد الغامدی از EveryAyah؛ برای مشاری العفاسی منبع جایگزین نیز در نظر گرفته شده است.</p>
+        <p>نشانک‌ها در این نسخه روی همین دستگاه ذخیره می‌شوند.</p>
       </footer>
     </main>
   );
