@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-export default function CommunityHub() {
+export default function QuranHome() {
   return (
     <main className="hub-shell quran-home">
       <header className="hub-topbar">
