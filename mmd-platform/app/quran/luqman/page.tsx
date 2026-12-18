@@ -138,6 +138,12 @@ export default function LuqmanReader() {
     setBookmarks(current => current.includes(number) ? current.filter(n => n !== number) : [...current, number].sort((a, b) => a - b));
   }
 
+  function markRead(number: number) {
+    const safeNumber = Math.min(34, Math.max(1, number));
+    setLastReadVerse(safeNumber);
+    try { window.localStorage.setItem("mmd-luqman-last-verse", String(safeNumber)); } catch { /* Continue without storage. */ }
+  }
+
   function selectSection(next: "text" | "audio" | "translation") {
     setSection(next);
     window.history.replaceState(null, "", "#" + next);
@@ -155,6 +161,10 @@ export default function LuqmanReader() {
         <p className="eyebrow">متن · ترجمه · تلاوت</p>
         <h1>سوره مبارکه <em>لقمان</em></h1>
         <p>۳۴ آیه · متن عربی · ترجمهٔ فارسی آیه‌به‌آیه · تلاوت صوتی</p>
+        <div className="reading-progress" aria-label={"پیشرفت مطالعه: " + Math.round((lastReadVerse / 34) * 100) + " درصد"}>
+          <div className="reading-progress-label"><span>پیشرفت مطالعه</span><strong>{lastReadVerse.toLocaleString("fa-IR")} از ۳۴ آیه · {Math.round((lastReadVerse / 34) * 100).toLocaleString("fa-IR")}٪</strong></div>
+          <div className="reading-progress-track"><span style={{ width: ((lastReadVerse / 34) * 100) + "%" }} /></div>
+        </div>
       </section>
 
       <nav className="quran-section-tabs" aria-label="بخش‌های قرآن">
@@ -221,6 +231,7 @@ export default function LuqmanReader() {
           <p className="arabic-text" style={{ fontSize }}>{verse.arabic}</p>
           <div className="verse-actions">
             <button type="button" onClick={() => openAudioAtVerse(verse.numberInSurah)}>▶ شنیدن آیه</button>
+            <button type="button" onClick={() => markRead(verse.numberInSurah)}>{lastReadVerse === verse.numberInSurah ? "✓ آخرین آیهٔ مطالعه‌شده" : "علامت‌گذاری مطالعه"}</button>
             <button type="button" onClick={() => toggleBookmark(verse.numberInSurah)} aria-pressed={bookmarks.includes(verse.numberInSurah)}>{bookmarks.includes(verse.numberInSurah) ? "★ نشان‌شده" : "☆ نشانک"}</button>
           </div>
         </article>)}
@@ -232,7 +243,7 @@ export default function LuqmanReader() {
           <div className="verse-meta"><span>آیه {verse.numberInSurah.toLocaleString("fa-IR")}</span><span>شماره در قرآن: {verse.globalNumber.toLocaleString("fa-IR")}</span></div>
           <p className="arabic-text" style={{ fontSize: Math.max(22, fontSize - 3) }}>{verse.arabic}</p>
           <div className="verse-translation"><span>ترجمهٔ فارسی</span><p className="translation-text">{verse.translation}</p></div>
-          <div className="verse-actions"><button type="button" onClick={() => openAudioAtVerse(verse.numberInSurah)}>▶ شنیدن این آیه</button><button type="button" onClick={() => toggleBookmark(verse.numberInSurah)}>{bookmarks.includes(verse.numberInSurah) ? "★ نشان‌شده" : "☆ نشانک"}</button></div>
+          <div className="verse-actions"><button type="button" onClick={() => openAudioAtVerse(verse.numberInSurah)}>▶ شنیدن این آیه</button><button type="button" onClick={() => markRead(verse.numberInSurah)}>{lastReadVerse === verse.numberInSurah ? "✓ آخرین آیهٔ مطالعه‌شده" : "علامت‌گذاری مطالعه"}</button><button type="button" onClick={() => toggleBookmark(verse.numberInSurah)}>{bookmarks.includes(verse.numberInSurah) ? "★ نشان‌شده" : "☆ نشانک"}</button></div>
         </article>)}
         {visibleVerses.length === 0 && <p className="empty-state">ترجمه‌ای با این عبارت پیدا نشد.</p>}
       </section>}
@@ -245,6 +256,7 @@ export default function LuqmanReader() {
       </footer>
 
       <style jsx global>{`
+        .reading-progress{margin-top:22px;max-width:560px}.reading-progress-label{display:flex;justify-content:space-between;gap:12px;margin-bottom:9px;color:#d7e8d9;font-size:13px}.reading-progress-label strong{color:#b6ed87}.reading-progress-track{height:8px;overflow:hidden;border-radius:20px;background:#ffffff20}.reading-progress-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#a4f05b,#d8f6a8);transition:width .3s ease}
         .quran-section-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
         .quran-section-tabs button{border:1px solid rgba(23,75,62,.18);background:#fff;color:#315b49;padding:12px 20px;border-radius:14px;font:inherit;font-weight:800;cursor:pointer}
         .quran-section-tabs button.active{background:#174b3e;color:#fff;border-color:#174b3e}
