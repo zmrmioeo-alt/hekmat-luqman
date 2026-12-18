@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import quranData from "../../../../quran-data.json";
+import quranData from "../../../quran-data.json";
 
 type Verse = { numberInSurah: number; globalNumber: number; arabic: string; translation: string };
 const verses = (quranData as { verses: Verse[] }).verses;

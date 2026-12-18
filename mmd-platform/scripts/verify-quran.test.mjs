@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const data = JSON.parse(await readFile(resolve(here, "../../quran-data.json"), "utf8"));
+const data = JSON.parse(await readFile(resolve(here, "../quran-data.json"), "utf8"));
 
 test("Surah Luqman data has 34 sequential verses", () => {
   assert.equal(data.chapter, 31);

@@ -36,6 +36,9 @@ jobs:
       - name: Verify Quran data
         working-directory: mmd-platform
         run: npm run test:quran
+      - name: Lint application
+        working-directory: mmd-platform
+        run: npm run lint
       - name: Build static site
         working-directory: mmd-platform
         run: npm run build
