@@ -66,16 +66,27 @@ export default function LuqmanReader() {
     void audio.play().catch(() => setAudioError("اگر پخش شروع نشد، دوباره دکمهٔ تلاوت را بزن یا اتصال اینترنت را بررسی کن."));
   }
 
+  useEffect(() => {
+    if (activeVerse !== null) {
+      document.getElementById("verse-" + activeVerse)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [activeVerse]);
+
   function handleEnded() {
     if (activeVerse === null) return;
-    if (playingAll && activeVerse < 34) {
+    if (repeatVerse) {
+      startVerse(activeVerse, playingAll);
+    } else if (playingAll && activeVerse < 34) {
       startVerse(activeVerse + 1, true);
-    } else if (repeatVerse) {
-      startVerse(activeVerse, false);
     } else {
       setPlayingAll(false);
       setActiveVerse(null);
     }
+  }
+
+  function skipVerse(delta: number) {
+    const next = Math.min(34, Math.max(1, (activeVerse ?? 1) + delta));
+    startVerse(next, playingAll);
   }
 
   function handleAudioError(event: SyntheticEvent<HTMLAudioElement>) {
@@ -130,8 +141,10 @@ export default function LuqmanReader() {
 
         <audio ref={audioRef} controls preload="none" onEnded={handleEnded} onError={handleAudioError} aria-label="پخش صوت تلاوت قرآن" />
         <div className="reader-player-actions">
+          <button type="button" onClick={() => skipVerse(-1)}>آیهٔ قبل</button>
           <button type="button" className="reader-primary-action" onClick={() => startVerse(1, true)}>▶ پخش کل سوره</button>
           <button type="button" onClick={stopAudio}>■ توقف</button>
+          <button type="button" onClick={() => skipVerse(1)}>آیهٔ بعد</button>
           <label className="reader-check"><input type="checkbox" checked={repeatVerse} onChange={e => setRepeatVerse(e.target.checked)} /> تکرار آیه</label>
           <label className="reader-check"><input type="checkbox" checked={showTranslation} onChange={e => setShowTranslation(e.target.checked)} /> نمایش ترجمه</label>
         </div>
