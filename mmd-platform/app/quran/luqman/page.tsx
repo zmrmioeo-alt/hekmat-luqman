@@ -26,6 +26,7 @@ export default function LuqmanReader() {
   const [playingAll, setPlayingAll] = useState(false);
   const [repeatVerse, setRepeatVerse] = useState(false);
   const [reciter, setReciter] = useState(reciters[0].id);
+  const [playbackRate, setPlaybackRate] = useState(1);
   const [audioError, setAudioError] = useState("");
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -66,10 +67,21 @@ export default function LuqmanReader() {
     setAudioError("");
     setActiveVerse(number);
     setPlayingAll(sequence);
+    audio.playbackRate = playbackRate;
     audio.src = audioUrl(reciter, number);
     audio.load();
     void audio.play().catch(() => setAudioError("پخش شروع نشد؛ اتصال اینترنت را بررسی کن و دوباره بزن."));
   }
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.playbackRate = playbackRate;
+  }, [playbackRate]);
+
+  useEffect(() => {
+    if (activeVerse !== null && audioRef.current && !audioRef.current.paused) startVerse(activeVerse, playingAll);
+    // Changing the reciter restarts the current verse with the newly selected voice.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reciter]);
 
   function handleEnded() {
     if (activeVerse === null) return;
@@ -158,6 +170,14 @@ export default function LuqmanReader() {
               {reciters.map(item => <option value={item.id} key={item.id}>{item.name}</option>)}
             </select>
           </label>
+          <label className="reader-select-label">سرعت پخش
+            <select value={playbackRate} onChange={e => setPlaybackRate(Number(e.target.value))}>
+              <option value={0.75}>۰٫۷۵× آرام</option>
+              <option value={1}>۱× عادی</option>
+              <option value={1.25}>۱٫۲۵×</option>
+              <option value={1.5}>۱٫۵×</option>
+            </select>
+          </label>
         </div>
         <audio ref={audioRef} controls preload="none" onEnded={handleEnded} onError={handleAudioError} aria-label="پخش صوت تلاوت قرآن" />
         <div className="reader-player-actions">
@@ -197,7 +217,7 @@ export default function LuqmanReader() {
           <div className="verse-meta"><span>آیه {verse.numberInSurah.toLocaleString("fa-IR")}</span><span>شماره در قرآن: {verse.globalNumber.toLocaleString("fa-IR")}</span></div>
           <p className="arabic-text" style={{ fontSize: Math.max(22, fontSize - 3) }}>{verse.arabic}</p>
           <div className="verse-translation"><span>ترجمهٔ فارسی</span><p className="translation-text">{verse.translation}</p></div>
-          <div className="verse-actions"><button type="button" onClick={() => { selectSection("audio"); startVerse(verse.numberInSurah, false); }}>▶ شنیدن این آیه</button><button type="button" onClick={() => toggleBookmark(verse.numberInSurah)}>{bookmarks.includes(verse.numberInSurah) ? "★ نشان‌شده" : "☆ نشانک"}</button></div>
+          <div className="verse-actions"><button type="button" onClick={() => openAudioAtVerse(verse.numberInSurah)}>▶ شنیدن این آیه</button><button type="button" onClick={() => toggleBookmark(verse.numberInSurah)}>{bookmarks.includes(verse.numberInSurah) ? "★ نشان‌شده" : "☆ نشانک"}</button></div>
         </article>)}
         {visibleVerses.length === 0 && <p className="empty-state">ترجمه‌ای با این عبارت پیدا نشد.</p>}
       </section>}
