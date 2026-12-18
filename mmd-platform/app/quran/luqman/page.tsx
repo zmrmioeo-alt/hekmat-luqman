@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type SyntheticEvent } from "react";
-import quranData from "../../../../quran-data.json";
+import quranData from "../../../quran-data.json";
 
 type Verse = { numberInSurah: number; globalNumber: number; arabic: string; translation: string };
 const verses = (quranData as { verses: Verse[] }).verses;
@@ -22,6 +22,7 @@ export default function LuqmanReader() {
   const [bookmarks, setBookmarks] = useState<number[]>([]);
   const [bookmarksLoaded, setBookmarksLoaded] = useState(false);
   const [activeVerse, setActiveVerse] = useState<number | null>(null);
+  const [pendingVerse, setPendingVerse] = useState<number | null>(null);
   const [playingAll, setPlayingAll] = useState(false);
   const [repeatVerse, setRepeatVerse] = useState(false);
   const [reciter, setReciter] = useState(reciters[0].id);
@@ -88,6 +89,18 @@ export default function LuqmanReader() {
     }
     setAudioError("پخش صوت از منبع فعلی ممکن نشد. اتصال اینترنت را بررسی کن.");
     setPlayingAll(false);
+  }
+
+  useEffect(() => {
+    if (section === "audio" && pendingVerse !== null) {
+      startVerse(pendingVerse, false);
+      setPendingVerse(null);
+    }
+  }, [section, pendingVerse]);
+
+  function openAudioAtVerse(number: number) {
+    setPendingVerse(number);
+    selectSection("audio");
   }
 
   function stopAudio() {
@@ -172,7 +185,7 @@ export default function LuqmanReader() {
           <div className="verse-meta"><span>آیه {verse.numberInSurah.toLocaleString("fa-IR")}</span><span>شماره در قرآن: {verse.globalNumber.toLocaleString("fa-IR")}</span></div>
           <p className="arabic-text" style={{ fontSize }}>{verse.arabic}</p>
           <div className="verse-actions">
-            <button type="button" onClick={() => { selectSection("audio"); startVerse(verse.numberInSurah, false); }}>▶ شنیدن آیه</button>
+            <button type="button" onClick={() => openAudioAtVerse(verse.numberInSurah)}>▶ شنیدن آیه</button>
             <button type="button" onClick={() => toggleBookmark(verse.numberInSurah)} aria-pressed={bookmarks.includes(verse.numberInSurah)}>{bookmarks.includes(verse.numberInSurah) ? "★ نشان‌شده" : "☆ نشانک"}</button>
           </div>
         </article>)}
