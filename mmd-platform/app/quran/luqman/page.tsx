@@ -181,6 +181,12 @@ export default function LuqmanReader() {
         <div className="font-tools">
           <button type="button" className={showBookmarksOnly ? "bookmark-filter active" : "bookmark-filter"} onClick={() => setShowBookmarksOnly(v => !v)} aria-pressed={showBookmarksOnly}>☆ نشانک‌ها ({bookmarks.length.toLocaleString("fa-IR")})</button>
           <button type="button" className="resume-reading" onClick={() => { setShowBookmarksOnly(false); setQuery(""); selectSection("text"); setActiveVerse(lastReadVerse); }}>ادامه از آیهٔ {lastReadVerse.toLocaleString("fa-IR")}</button>
+          <label className="reader-jump-label">رفتن به آیه
+            <select defaultValue="" aria-label="انتخاب شماره آیه برای رفتن" onChange={e => { const n = Number(e.target.value); if (n >= 1 && n <= 34) { setShowBookmarksOnly(false); setQuery(""); selectSection("text"); markRead(n); setActiveVerse(n); } e.currentTarget.value = ""; }}>
+              <option value="" disabled>انتخاب آیه…</option>
+              {verses.map(verse => <option value={verse.numberInSurah} key={verse.numberInSurah}>آیهٔ {verse.numberInSurah.toLocaleString("fa-IR")}</option>)}
+            </select>
+          </label>
           <button type="button" onClick={() => setFontSize(v => Math.max(22, v - 2))} aria-label="کوچک کردن متن">A−</button>
           <span>اندازه متن</span>
           <button type="button" onClick={() => setFontSize(v => Math.min(46, v + 2))} aria-label="بزرگ کردن متن">A+</button>
@@ -269,6 +275,8 @@ export default function LuqmanReader() {
         .bookmark-filter,.resume-reading{border:1px solid rgba(164,240,91,.25);border-radius:10px;padding:7px 10px;background:#a4f05b0d;color:#d4f8ad;font:inherit;font-size:10px;cursor:pointer}
         .bookmark-filter.active{background:#a4f05b;color:#15200e}
         .resume-reading{background:#a4f05b;color:#15200e;font-weight:800}
+        .reader-jump-label{display:flex;align-items:center;gap:7px;color:#d4f8ad;font-size:11px}
+        .reader-jump-label select{max-width:125px;border:1px solid rgba(164,240,91,.25);border-radius:10px;padding:8px;background:#172b22;color:#eaf5e9;font:inherit}
         @media(max-width:650px){.quran-audio-row{grid-template-columns:1fr;justify-items:stretch}.quran-audio-row p{text-align:right}.quran-section-tabs button{flex:1;padding:11px 8px}}
       `}</style>
     </main>
