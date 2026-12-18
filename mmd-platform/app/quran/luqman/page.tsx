@@ -21,6 +21,8 @@ export default function LuqmanReader() {
   const [fontSize, setFontSize] = useState(30);
   const [bookmarks, setBookmarks] = useState<number[]>([]);
   const [bookmarksLoaded, setBookmarksLoaded] = useState(false);
+  const [showBookmarksOnly, setShowBookmarksOnly] = useState(false);
+  const [lastReadVerse, setLastReadVerse] = useState(1);
   const [activeVerse, setActiveVerse] = useState<number | null>(null);
   const [pendingVerse, setPendingVerse] = useState<number | null>(null);
   const [playingAll, setPlayingAll] = useState(false);
@@ -34,6 +36,8 @@ export default function LuqmanReader() {
     const hash = window.location.hash.replace("#", "");
     if (hash === "audio" || hash === "translation" || hash === "text") setSection(hash);
     try {
+      const savedPosition = Number(window.localStorage.getItem("mmd-luqman-last-verse"));
+      if (Number.isInteger(savedPosition) && savedPosition >= 1 && savedPosition <= 34) setLastReadVerse(savedPosition);
       const saved = window.localStorage.getItem("mmd-luqman-bookmarks");
       if (saved) {
         const parsed: unknown = JSON.parse(saved);
@@ -56,9 +60,11 @@ export default function LuqmanReader() {
 
   const visibleVerses = useMemo(() => {
     const term = query.trim();
-    if (!term) return verses;
-    return verses.filter(v => String(v.numberInSurah).includes(term) || v.arabic.includes(term) || v.translation.includes(term));
-  }, [query]);
+    let result = verses;
+    if (showBookmarksOnly) result = result.filter(v => bookmarks.includes(v.numberInSurah));
+    if (!term) return result;
+    return result.filter(v => String(v.numberInSurah).includes(term) || v.arabic.includes(term) || v.translation.includes(term));
+  }, [query, showBookmarksOnly, bookmarks]);
 
   function startVerse(number: number, sequence: boolean) {
     const audio = audioRef.current;
@@ -82,6 +88,13 @@ export default function LuqmanReader() {
     // Changing the reciter restarts the current verse with the newly selected voice.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reciter]);
+
+  useEffect(() => {
+    if (activeVerse !== null) {
+      setLastReadVerse(activeVerse);
+      try { window.localStorage.setItem("mmd-luqman-last-verse", String(activeVerse)); } catch { /* Continue without storage. */ }
+    }
+  }, [activeVerse]);
 
   function handleEnded() {
     if (activeVerse === null) return;
@@ -156,6 +169,8 @@ export default function LuqmanReader() {
           <input value={query} onChange={e => setQuery(e.target.value)} placeholder="جست‌وجو در متن عربی، ترجمه یا شماره آیه…" />
         </label>
         <div className="font-tools">
+          <button type="button" className={showBookmarksOnly ? "bookmark-filter active" : "bookmark-filter"} onClick={() => setShowBookmarksOnly(v => !v)} aria-pressed={showBookmarksOnly}>☆ نشانک‌ها ({bookmarks.length.toLocaleString("fa-IR")})</button>
+          <button type="button" className="resume-reading" onClick={() => { setShowBookmarksOnly(false); setQuery(""); selectSection("text"); setActiveVerse(lastReadVerse); }}>ادامه از آیهٔ {lastReadVerse.toLocaleString("fa-IR")}</button>
           <button type="button" onClick={() => setFontSize(v => Math.max(22, v - 2))} aria-label="کوچک کردن متن">A−</button>
           <span>اندازه متن</span>
           <button type="button" onClick={() => setFontSize(v => Math.min(46, v + 2))} aria-label="بزرگ کردن متن">A+</button>
@@ -209,7 +224,7 @@ export default function LuqmanReader() {
             <button type="button" onClick={() => toggleBookmark(verse.numberInSurah)} aria-pressed={bookmarks.includes(verse.numberInSurah)}>{bookmarks.includes(verse.numberInSurah) ? "★ نشان‌شده" : "☆ نشانک"}</button>
           </div>
         </article>)}
-        {visibleVerses.length === 0 && <p className="empty-state">آیه‌ای با این عبارت پیدا نشد.</p>}
+        {visibleVerses.length === 0 && <p className="empty-state">{showBookmarksOnly ? "هنوز آیه‌ای را نشانک‌گذاری نکرده‌ای." : "آیه‌ای با این عبارت پیدا نشد."}</p>}
       </section>}
 
       {section === "translation" && <section className="verses-list quran-translation-section" id="translation" aria-label="ترجمه فارسی آیات سوره لقمان">
@@ -239,6 +254,9 @@ export default function LuqmanReader() {
         .quran-audio-row p{margin:0;font-family:serif;font-size:22px;line-height:1.9;text-align:center}
         .quran-audio-row button{border:0;border-radius:11px;padding:10px 14px;background:#e8f1e9;color:#174b3e;font:inherit;font-weight:700;cursor:pointer}
         .quran-audio-row.active{border-color:#1b7659;background:#f0f7f1}
+        .bookmark-filter,.resume-reading{border:1px solid rgba(164,240,91,.25);border-radius:10px;padding:7px 10px;background:#a4f05b0d;color:#d4f8ad;font:inherit;font-size:10px;cursor:pointer}
+        .bookmark-filter.active{background:#a4f05b;color:#15200e}
+        .resume-reading{background:#a4f05b;color:#15200e;font-weight:800}
         @media(max-width:650px){.quran-audio-row{grid-template-columns:1fr;justify-items:stretch}.quran-audio-row p{text-align:right}.quran-section-tabs button{flex:1;padding:11px 8px}}
       `}</style>
     </main>
