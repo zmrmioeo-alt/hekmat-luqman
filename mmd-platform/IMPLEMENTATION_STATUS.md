@@ -13,3 +13,11 @@ This milestone is a working frontend prototype. Profile, posts, likes, comments 
 
 ## Verification
 The source was committed to the isolated `mmd-foundation` branch. A production build and live deployment must still be verified through GitHub Actions before claiming the public site is updated.
+
+
+## App Land alignment and Android distribution
+- The visual theme now follows UPLAND's midnight navy and lime-green design language.
+- The Android WebView now opens the MMD Quran community app route instead of the legacy preview page.
+- A dedicated install page and automated APK workflow are being added.
+- APK generation is intended to run after a successful GitHub Pages deployment from `mmd-foundation`.
+- Account/social features remain browser-local until a dedicated backend and real authentication are implemented; they are not yet shared multi-user services.

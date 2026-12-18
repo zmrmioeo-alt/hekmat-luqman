@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect -- intentional localStorage hydration after first client render */
 "use client";
 
 import Link from "next/link";
@@ -102,7 +103,7 @@ export default function CommunityHub() {
       <section className="hub-main">
         <header className="hub-topbar">
           <div><p className="hub-eyebrow">MMD / COMMUNITY</p><h1>{tab === "home" ? "خانه" : tab === "explore" ? "اکسپلور" : tab === "saved" ? "ذخیره‌شده‌ها" : "پروفایل من"}</h1></div>
-          <div className="hub-top-actions"><span className="hub-online-dot">فضای جامعه</span><button className="hub-icon-btn" onClick={() => setTab("profile")} aria-label="پروفایل">◉</button></div>
+          <div className="hub-top-actions"><Link className="hub-apk-link" href="/install">دریافت APK</Link><span className="hub-online-dot">فضای جامعه</span><button className="hub-icon-btn" onClick={() => setTab("profile")} aria-label="پروفایل">◉</button></div>
         </header>
 
         {tab === "home" && <div className="hub-dashboard">

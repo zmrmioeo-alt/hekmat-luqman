@@ -13,12 +13,12 @@ import android.graphics.Color;
 
 public class MainActivity extends Activity {
     private WebView webView;
-    private static final String APP_URL = "https://zmrmioeo-alt.github.io/hekmat-luqman/preview.html";
+    private static final String APP_URL = "https://zmrmioeo-alt.github.io/hekmat-luqman/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setStatusBarColor(Color.rgb(6, 21, 18));
+        getWindow().setStatusBarColor(Color.rgb(12, 17, 27));
         getWindow().setNavigationBarColor(Color.rgb(6, 21, 18));
 
         FrameLayout root = new FrameLayout(this);

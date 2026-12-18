@@ -14,3 +14,7 @@ All social data currently stays in this browser's localStorage. This is not yet 
 
 ## Verify
 `npm run test:quran && npm run lint && npm run build`
+
+
+## Android APK
+The Android wrapper opens the deployed MMD Quran community site. The APK workflow is triggered after a successful Pages deployment and publishes a latest-download APK release. It uses a stable cached Android debug signing key for same-key update installs; cache eviction would require a new install rather than an in-place update.

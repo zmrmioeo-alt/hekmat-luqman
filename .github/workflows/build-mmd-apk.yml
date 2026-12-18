@@ -1,0 +1,91 @@
+name: Build MMD Quran Android APK
+
+on:
+  workflow_run:
+    workflows: ["Deploy MMD platform to GitHub Pages"]
+    types: [completed]
+    branches: [mmd-foundation]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout deployed source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platforms;android-35 build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Restore stable APK signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: mmd-quran-android-signing-key-v1
+
+      - name: Ensure stable APK signing key
+        run: |
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=MMD Quran,O=MMD,C=IR"
+          fi
+
+      - name: Set version code
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import os,re
+          from pathlib import Path
+          p=Path("android/app/build.gradle")
+          s=p.read_text()
+          n=os.environ["BUILD_NUMBER"]
+          s=re.sub(r'versionCode\\s+\\d+', f'versionCode {n}', s)
+          s=re.sub(r"versionName\\s+['\"][^'\"]+['\"]", f"versionName '1.0.{n}'", s)
+          p.write_text(s)
+          PY
+
+      - name: Build installable APK
+        run: gradle -p android assembleDebug
+
+      - name: Prepare APK release
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release/MMD-Quran-${BUILD_NUMBER}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release/MMD-Quran-latest.apk"
+
+      - name: Publish latest APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mmd-quran-android-${{ github.run_number }}
+          name: "MMD Quran Android ${{ github.run_number }}"
+          target_commitish: mmd-foundation
+          body: |
+            فایل نصب اندروید پلتفرم قرآنی MMD.
+            این نسخه پس از انتشار موفق سایت ساخته شده است.
+          files: |
+            release/MMD-Quran-${{ github.run_number }}.apk
+            release/MMD-Quran-latest.apk
+          make_latest: true
+          fail_on_unmatched_files: true

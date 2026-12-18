@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect -- intentional localStorage bookmark hydration */
 "use client";
 
 import Link from "next/link";
