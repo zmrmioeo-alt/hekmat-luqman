@@ -1,0 +1,55 @@
+name: Deploy MMD platform to GitHub Pages
+
+on:
+  push:
+    branches: [mmd-foundation]
+    paths:
+      - "mmd-platform/**"
+      - "quran-data.json"
+      - ".github/workflows/mmd-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mmd-platform/package.json
+      - name: Install dependencies
+        working-directory: mmd-platform
+        run: npm install
+      - name: Verify Quran data
+        working-directory: mmd-platform
+        run: npm run test:quran
+      - name: Build static site
+        working-directory: mmd-platform
+        run: npm run build
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: mmd-platform/out
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

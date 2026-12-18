@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import quranData from "../../../../quran-data.json";
 
@@ -71,8 +73,8 @@ export default function LuqmanReader() {
   return (
     <main className="reader-shell">
       <header className="reader-topbar">
-        <a className="brand" href="/">MMD <span>قرآن و تلاوت</span></a>
-        <a className="back-link" href="/">بازگشت به خانه</a>
+        <Link className="brand" href="/">MMD <span>قرآن و تلاوت</span></Link>
+        <Link className="back-link" href="/">بازگشت به خانه</Link>
       </header>
       <section className="reader-intro">
         <p className="eyebrow">سوره سی‌ویکم قرآن کریم</p>
