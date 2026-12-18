@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import quranData from "../../../../quran-data.json";
 
 type Verse = { numberInSurah: number; globalNumber: number; arabic: string; translation: string };
@@ -11,9 +11,28 @@ export default function LuqmanReader() {
   const [query, setQuery] = useState("");
   const [fontSize, setFontSize] = useState(30);
   const [bookmarks, setBookmarks] = useState<number[]>([]);
+  const [bookmarksLoaded, setBookmarksLoaded] = useState(false);
   const [activeVerse, setActiveVerse] = useState<number | null>(null);
   const [playingAll, setPlayingAll] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("mmd-luqman-bookmarks");
+      if (saved) {
+        const parsed: unknown = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.every(n => Number.isInteger(n) && n >= 1 && n <= 34)) setBookmarks(parsed);
+      }
+    } catch { /* Local storage may be disabled; bookmarks remain available for this session. */ }
+    setBookmarksLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (bookmarksLoaded) {
+      try { window.localStorage.setItem("mmd-luqman-bookmarks", JSON.stringify(bookmarks)); }
+      catch { /* Continue without persistence when storage is unavailable. */ }
+    }
+  }, [bookmarks, bookmarksLoaded]);
 
   const visibleVerses = useMemo(() => {
     const term = query.trim();
