@@ -1,10 +1,9 @@
 import Link from "next/link";
 
-const features = [
-  ["قرآن و تلاوت", "خواندن آیات، ترجمه و شنیدن تلاوت", "/quran/luqman"],
-  ["یادگیری و مطالعه", "یادداشت‌ها و مسیر مرور آیات", "/study"],
-  ["رقابت‌های قرآنی", "آزمون‌ها و رقابت‌های آموزشی", "/competitions"],
-  ["جامعه MMD", "فضای گفت‌وگو و همراهی اعضا", "/community"]
+const futureAreas = [
+  ["مطالعه و مرور", "یادداشت‌ها و مسیر مرور آیات"],
+  ["رقابت‌های قرآنی", "آزمون‌ها و رقابت‌های آموزشی"],
+  ["جامعه MMD", "فضای گفت‌وگو و همراهی اعضا"]
 ];
 
 export default function HomePage() {
@@ -12,11 +11,7 @@ export default function HomePage() {
     <main className="site-shell">
       <header className="topbar">
         <Link className="brand" href="/">MMD <span>جامعه قرآنی</span></Link>
-        <nav aria-label="ناوبری اصلی">
-          <Link href="/quran/luqman">سوره لقمان</Link>
-          <Link href="/study">مطالعه</Link>
-          <Link href="/competitions">رقابت‌ها</Link>
-        </nav>
+        <nav aria-label="ناوبری اصلی"><Link href="/quran/luqman">سوره لقمان</Link></nav>
         <span className="phase-label">نسخه پایه</span>
       </header>
       <section className="hero">
@@ -26,23 +21,27 @@ export default function HomePage() {
         <p className="hero-copy">یک فضای فارسی برای آشنایی عمیق‌تر با سوره مبارکه لقمان؛ از متن قرآن و تلاوت تا یادگیری و رقابت‌های سالم.</p>
         <div className="hero-actions">
           <Link className="button button-primary" href="/quran/luqman">ورود به سوره لقمان</Link>
-          <Link className="button button-secondary" href="/study">شروع مطالعه</Link>
         </div>
         <div className="hero-note">متن قرآن و ترجمه با ذکر منبع · تجربه راست‌چین و سازگار با موبایل</div>
       </section>
       <section className="content-section">
         <div className="section-heading">
-          <p className="eyebrow">فضاهای MMD</p>
+          <p className="eyebrow">نقشه راه MMD</p>
           <h2>یادگیری در کنار یکدیگر</h2>
         </div>
         <div className="feature-grid">
-          {features.map(([title, description, href], index) => (
-            <Link className="feature-card" href={href} key={title}>
-              <span className="feature-number">۰{index + 1}</span>
+          <Link className="feature-card" href="/quran/luqman">
+            <span className="feature-number">۰۱ · فعال</span>
+            <h3>قرآن و تلاوت</h3>
+            <p>خواندن آیات، ترجمه، جست‌وجو و شنیدن تلاوت</p>
+            <span className="feature-arrow" aria-hidden="true">←</span>
+          </Link>
+          {futureAreas.map(([title, description], index) => (
+            <div className="feature-card feature-pending" aria-disabled="true" key={title}>
+              <span className="feature-number">۰{index + 2} · در برنامه توسعه</span>
               <h3>{title}</h3>
               <p>{description}</p>
-              <span className="feature-arrow" aria-hidden="true">←</span>
-            </Link>
+            </div>
           ))}
         </div>
       </section>
