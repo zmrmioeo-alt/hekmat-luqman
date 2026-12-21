@@ -27,7 +27,7 @@
 <div class="section-head"><div class="kicker">قرآن کریم · سورهٔ ۳۱</div><h2>متن، ترجمه و تلاوت آیه‌به‌آیه</h2><p class="lead">هر آیه را جداگانه پخش کن یا پخش ترتیبی را روشن کن تا تلاوت از آیهٔ انتخاب‌شده ادامه پیدا کند.</p></div>
 <div class="panel">
 <div class="verse-tools"><button class="pill active" id="showBoth" onclick="setVerseMode('both')">عربی و ترجمه</button><button class="pill" id="showArabic" onclick="setVerseMode('arabic')">فقط عربی</button><button class="pill" id="showTranslation" onclick="setVerseMode('translation')">فقط ترجمه</button></div>
-<div class="translation-tools"><label for="reciterChoice">انتخاب قاری:</label><select id="reciterChoice"><option value="ar.parhizgar" data-bitrate="48">استاد شهریار پرهیزگار · فعال</option><option value="hamed-shakernejad" disabled>استاد حامد شاکرنژاد · به‌زودی</option><option value="karim-mansouri" disabled>استاد کریم منصوری · به‌زودی</option><option value="abbas-emamjomeh" disabled>استاد عباس امام‌جمعه · به‌زودی</option><option value="ahmad-abolghasemi" disabled>استاد احمد ابوالقاسمی · به‌زودی</option><option value="mohammad-hossein-saeidian" disabled>استاد محمدحسین سعیدیان · به‌زودی</option></select><label for="translationChoice">ترجمه:</label><select id="translationChoice"><option value="rowwad">رواد · ذخیره‌شده</option><option value="fooladvand">فولادوند · آنلاین</option></select></div>
+<div class="translation-tools"><label for="reciterChoice">انتخاب قاری:</label><select id="reciterChoice"><option value="ar.parhizgar">استاد شهریار پرهیزگار · ایرانی</option><option value="ar.abdulsamad">استاد عبدالباسط عبدالصمد</option><option value="ar.husary">استاد محمود خلیل حصری</option><option value="ar.husarymujawwad">استاد محمود خلیل حصری · مجوّد</option><option value="ar.abdurrahmaansudais">استاد عبدالرحمن السدیس</option><option value="ar.saoodshuraym">استاد سعود الشریم</option><option value="ar.mahermuaiqly">استاد ماهر المعیقلی</option><option value="ar.alafasy">استاد مشاری العفاسی</option><option value="ar.hanirifai">استاد هانی الرفاعی</option><option value="ar.ahmedajamy">استاد احمد العجمی</option><option value="ar.shaatree">استاد ابوبکر شاطری</option><option value="ar.hudhaify">استاد علی حذیفی</option><option value="ar.abdullahbasfar">استاد عبدالله بصفر</option><option value="ar.ibrahimakhbar">استاد ابراهیم الأخضر</option><option value="ar.muhammadayyoub">استاد محمد ایوب</option><option value="ar.muhammadjibreel">استاد محمد جبریل</option><option value="ar.aymanswoaid">استاد ایمن سوید</option></select><label for="translationChoice">ترجمه:</label><select id="translationChoice"><option value="rowwad">رواد · ذخیره‌شده</option><option value="fooladvand">فولادوند · آنلاین</option></select></div>
 <div class="quran-tools"><input id="verseSearch" type="search" placeholder="جست‌وجو در متن عربی و ترجمه..." aria-label="جست‌وجوی آیه"><input id="jumpAyah" type="number" min="1" max="34" placeholder="شماره آیه (۱ تا ۳۴)" aria-label="رفتن به شماره آیه"><button class="pill" onclick="jumpToAyah()">رفتن به آیه</button><button class="pill" onclick="continueReading()">ادامه از آخرین آیه</button><button class="pill" onclick="playRandomAyah()">آیهٔ تصادفی</button><button class="pill" id="favoritesFilter" onclick="toggleFavoritesFilter()">آیه‌های نشان‌شده</button></div>
 <div class="progress-track" aria-label="پیشرفت مطالعه"><div class="progress-fill" id="readingProgress"></div></div>
 <div class="audio-current" id="readingProgressText">پیشرفت مطالعه: ۰ از ۳۴ آیه</div>
@@ -48,7 +48,23 @@ const canvas=document.getElementById('stars');if(canvas){const ctx=canvas.getCon
 let verseMode='both',verseData=[],currentAyah=1,sequential=true,repeatOne=false,favorites=new Set(JSON.parse(localStorage.getItem('mmd-luqman-favorites')||'[]')),favoritesOnly=false,audioSources=[],audioSourceIndex=0,audioRequest=0;
 const audio=document.getElementById('quranAudio');
 const reciterInfo={
- 'ar.parhizgar':{name:'استاد شهریار پرهیزگار',bitrate:48}
+ 'ar.parhizgar':{name:'استاد شهریار پرهیزگار',bitrate:48},
+ 'ar.abdulsamad':{name:'استاد عبدالباسط عبدالصمد',bitrate:128},
+ 'ar.husary':{name:'استاد محمود خلیل حصری',bitrate:128},
+ 'ar.husarymujawwad':{name:'استاد محمود خلیل حصری · مجوّد',bitrate:128},
+ 'ar.abdurrahmaansudais':{name:'استاد عبدالرحمن السدیس',bitrate:128},
+ 'ar.saoodshuraym':{name:'استاد سعود الشریم',bitrate:128},
+ 'ar.mahermuaiqly':{name:'استاد ماهر المعیقلی',bitrate:128},
+ 'ar.alafasy':{name:'استاد مشاری العفاسی',bitrate:128},
+ 'ar.hanirifai':{name:'استاد هانی الرفاعی',bitrate:128},
+ 'ar.ahmedajamy':{name:'استاد احمد العجمی',bitrate:128},
+ 'ar.shaatree':{name:'استاد ابوبکر شاطری',bitrate:128},
+ 'ar.hudhaify':{name:'استاد علی حذیفی',bitrate:128},
+ 'ar.abdullahbasfar':{name:'استاد عبدالله بصفر',bitrate:128},
+ 'ar.ibrahimakhbar':{name:'استاد ابراهیم الأخضر',bitrate:128},
+ 'ar.muhammadayyoub':{name:'استاد محمد ایوب',bitrate:128},
+ 'ar.muhammadjibreel':{name:'استاد محمد جبریل',bitrate:128},
+ 'ar.aymanswoaid':{name:'استاد ایمن سوید',bitrate:128}
 };
 function faNum(n){return String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 function setVerseMode(mode){verseMode=mode;['both','arabic','translation'].forEach(x=>{const id=x==='both'?'showBoth':x==='arabic'?'showArabic':'showTranslation';document.getElementById(id).classList.toggle('active',mode===x)});renderVerses()}
@@ -66,7 +82,11 @@ function renderVerses(){
   const actions=document.createElement('div');actions.className='verse-actions';
   const btn=document.createElement('button');btn.className='audio verse-play';btn.textContent='▶ پخش آیه';btn.onclick=()=>playVerse(v.numberInSurah);
   const fav=document.createElement('button');fav.className='pill';fav.textContent=favorites.has(v.numberInSurah)?'★ نشان‌شده':'☆ ذخیره آیه';fav.onclick=()=>{favorites.has(v.numberInSurah)?favorites.delete(v.numberInSurah):favorites.add(v.numberInSurah);saveFavorites();renderVerses()};
-  actions.append(btn,fav);el.append(actions);box.append(el);
+  const note=document.createElement('button');note.className='pill';note.textContent='✎ یادداشت تدبر';note.onclick=()=>{const saved=JSON.parse(localStorage.getItem('mmd-luqman-notes')||'{}');const value=prompt('یادداشت شخصی برای آیهٔ '+faNum(v.numberInSurah)+':',saved[v.numberInSurah]||'');if(value===null)return;if(value.trim())saved[v.numberInSurah]=value.trim();else delete saved[v.numberInSurah];localStorage.setItem('mmd-luqman-notes',JSON.stringify(saved));renderVerses()};
+  const copy=document.createElement('button');copy.className='pill';copy.textContent='کپی آیه و ترجمه';copy.onclick=async()=>{const text=v.arabic+'\\n'+v.translation+'\\n— سوره لقمان، آیه '+v.numberInSurah;try{await navigator.clipboard.writeText(text);document.getElementById('audioStatus').textContent='متن آیه و ترجمه کپی شد.'}catch(e){document.getElementById('audioStatus').textContent='کپی خودکار در این مرورگر پشتیبانی نشد.'}};
+  actions.append(btn,fav,note,copy);el.append(actions);
+  const notes=JSON.parse(localStorage.getItem('mmd-luqman-notes')||'{}');if(notes[v.numberInSurah]){const memo=document.createElement('p');memo.className='translation';memo.style.cssText='margin:12px 0 0;padding:10px 14px;border-right:3px solid #dfc184;background:#dfc18412;border-radius:10px';memo.textContent='یادداشت من: '+notes[v.numberInSurah];el.append(memo)}
+  box.append(el);
  });
  document.getElementById('verseStatus').textContent=visible.length+' آیه نمایش داده می‌شود.';
 }
