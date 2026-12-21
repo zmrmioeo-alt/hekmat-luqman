@@ -73,7 +73,7 @@ async function loadLiveReciters(){
   const response=await fetch('https://api.alquran.cloud/v1/edition?format=audio&language=ar&type=versebyverse',{cache:'no-store'});
   if(!response.ok)throw new Error('reciter-list');
   const payload=await response.json();
-  const editions=Array.isArray(payload?.data)?payload.data.filter(x=>x&&x.identifier&&x.identifier!=='ar.alafasy'&&!/mishary|alafasy|مشاری|العفاسی/i.test((x.name||'')+' '+(x.englishName||''))&&x.format==='audio'&&x.type==='versebyverse'&&x.language==='ar'):[];
+  const editions=Array.isArray(payload?.data)?payload.data.filter(x=>x&&x.identifier&&x.identifier!=='ar.alafasy'&&!/mishary|alafasy|مشاری|العفاسی/i.test(String(x.identifier)+' '+String(x.name||'')+' '+String(x.englishName||''))&&x.name&&x.format==='audio'&&x.type==='versebyverse'&&x.language==='ar'):[];
   if(String(payload?.code)!=='200'||!editions.length)throw new Error('reciter-list-empty');
   const unique=new Map();
   editions.forEach(item=>unique.set(item.identifier,item));
@@ -82,10 +82,10 @@ async function loadLiveReciters(){
   sorted.forEach(item=>{
    const option=document.createElement('option');
    option.value=item.identifier;
-   const label=(item.name||item.englishName||item.identifier)+(item.englishName&&item.name?' · '+item.englishName:'');
+   const label=item.name;
    option.textContent=label;
    select.append(option);
-   reciterInfo[item.identifier]={name:item.name||item.englishName||item.identifier,bitrate:128};
+   reciterInfo[item.identifier]={name:item.name,bitrate:128};
   });
   if(unique.has(selected))select.value=selected;
   else if(unique.has('ar.parhizgar'))select.value='ar.parhizgar';
