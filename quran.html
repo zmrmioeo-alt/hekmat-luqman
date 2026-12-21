@@ -26,7 +26,7 @@
 <div class="panel">
 <div class="verse-tools"><button class="pill active" id="showBoth" onclick="setVerseMode('both')">عربی و ترجمه</button><button class="pill" id="showArabic" onclick="setVerseMode('arabic')">فقط عربی</button><button class="pill" id="showTranslation" onclick="setVerseMode('translation')">فقط ترجمه</button></div>
 <div class="translation-tools"><label for="reciterChoice">انتخاب قاری:</label><select id="reciterChoice"><option value="ar.alafasy" data-bitrate="128">مشاری العفاسی</option><option value="ar.minshawi" data-bitrate="128">محمد صدیق منشاوی</option><option value="ar.husary" data-bitrate="128">محمود خلیل حصری</option><option value="ar.abdulbasit" data-bitrate="192">عبدالباسط عبدالصمد</option></select><label for="translationChoice">ترجمه:</label><select id="translationChoice"><option value="rowwad">رواد · ذخیره‌شده</option><option value="fooladvand">فولادوند · آنلاین</option></select></div>
-<div class="quran-tools"><input id="verseSearch" type="search" placeholder="جست‌وجو در متن عربی و ترجمه..." aria-label="جست‌وجوی آیه"><input id="jumpAyah" type="number" min="1" max="34" placeholder="شماره آیه (۱ تا ۳۴)" aria-label="رفتن به شماره آیه"><button class="pill" onclick="jumpToAyah()">رفتن به آیه</button><button class="pill" id="favoritesFilter" onclick="toggleFavoritesFilter()">آیه‌های نشان‌شده</button></div>
+<div class="quran-tools"><input id="verseSearch" type="search" placeholder="جست‌وجو در متن عربی و ترجمه..." aria-label="جست‌وجوی آیه"><input id="jumpAyah" type="number" min="1" max="34" placeholder="شماره آیه (۱ تا ۳۴)" aria-label="رفتن به شماره آیه"><button class="pill" onclick="jumpToAyah()">رفتن به آیه</button><button class="pill" onclick="continueReading()">ادامه از آخرین آیه</button><button class="pill" onclick="playRandomAyah()">آیهٔ تصادفی</button><button class="pill" id="favoritesFilter" onclick="toggleFavoritesFilter()">آیه‌های نشان‌شده</button></div>
 <div class="progress-track" aria-label="پیشرفت مطالعه"><div class="progress-fill" id="readingProgress"></div></div>
 <div class="audio-current" id="readingProgressText">پیشرفت مطالعه: ۰ از ۳۴ آیه</div>
 <div class="audio-console" id="playerConsole">
@@ -55,7 +55,7 @@ function faNum(n){return String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 function setVerseMode(mode){verseMode=mode;['both','arabic','translation'].forEach(x=>{const id=x==='both'?'showBoth':x==='arabic'?'showArabic':'showTranslation';document.getElementById(id).classList.toggle('active',mode===x)});renderVerses()}
 function saveFavorites(){localStorage.setItem('mmd-luqman-favorites',JSON.stringify([...favorites]))}
 function updateProgress(){const count=Number(localStorage.getItem('mmd-luqman-read-count')||0);document.getElementById('readingProgress').style.width=Math.min(100,count/34*100)+'%';document.getElementById('readingProgressText').textContent='پیشرفت مطالعه: '+faNum(count)+' از ۳۴ آیه'}
-function markRead(n){let read=new Set(JSON.parse(localStorage.getItem('mmd-luqman-read')||'[]'));read.add(n);localStorage.setItem('mmd-luqman-read',JSON.stringify([...read]));localStorage.setItem('mmd-luqman-read-count',read.size);updateProgress()}
+function markRead(n){let read=new Set(JSON.parse(localStorage.getItem('mmd-luqman-read')||'[]'));read.add(n);localStorage.setItem('mmd-luqman-read',JSON.stringify([...read]));localStorage.setItem('mmd-luqman-read-count',read.size);localStorage.setItem('mmd-luqman-last-read',n);updateProgress()}
 function renderVerses(){
  const box=document.getElementById('verseList'),query=(document.getElementById('verseSearch')?.value||'').trim().toLowerCase();box.replaceChildren();
  const visible=verseData.filter(v=>(!favoritesOnly||favorites.has(v.numberInSurah))&&(!query||(''+v.arabic+' '+v.translation+' '+v.numberInSurah).toLowerCase().includes(query)));
@@ -101,13 +101,13 @@ async function playVerse(n){
  document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});
 }
 audio.addEventListener('ended',()=>{if(repeatOne){audio.currentTime=0;audio.play().catch(()=>{});return}if(sequential&&currentAyah<34)playVerse(currentAyah+1);else document.getElementById('audioStatus').textContent='تلاوت به پایان رسید.'});
-audio.addEventListener('error',()=>{if(audio.src)tryNextAudio(audioRequest)});
+audio.addEventListener('error',()=>{if(audioSources.length&&audioSourceIndex<audioSources.length)tryNextAudio(audioRequest);else if(audioSources.length)document.getElementById('audioStatus').textContent='همهٔ آدرس‌های صوتی امتحان شدند؛ دسترسی اینترنت به میزبان‌های صوتی را بررسی کن.'});
 function togglePlayback(){if(audio.paused){if(audio.src)audio.play().catch(()=>playVerse(currentAyah));else playVerse(currentAyah)}else audio.pause()}
-function stopPlayback(){audioRequest++;audio.pause();audio.removeAttribute('src');audio.load();document.getElementById('audioStatus').textContent='پخش متوقف شد.'}
+function stopPlayback(){audioRequest++;audioSources=[];audioSourceIndex=0;audio.pause();audio.removeAttribute('src');audio.load();document.getElementById('audioStatus').textContent='پخش متوقف شد.'}
 function toggleSequence(){sequential=!sequential;const b=document.getElementById('sequenceBtn');b.classList.toggle('active',sequential);b.textContent='پخش ترتیبی: '+(sequential?'روشن':'خاموش')}
 function toggleRepeat(){repeatOne=!repeatOne;const b=document.getElementById('repeatBtn');b.classList.toggle('active',repeatOne);b.textContent='تکرار آیه: '+(repeatOne?'روشن':'خاموش')}
 function jumpToAyah(){const n=Number(document.getElementById('jumpAyah').value);if(n>=1&&n<=34){document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});playVerse(n)}}
-function toggleFavoritesFilter(){favoritesOnly=!favoritesOnly;document.getElementById('favoritesFilter').classList.toggle('active',favoritesOnly);renderVerses()}
+function toggleFavoritesFilter(){favoritesOnly=!favoritesOnly;document.getElementById('favoritesFilter').classList.toggle('active',favoritesOnly);renderVerses()}\nfunction continueReading(){const n=Number(localStorage.getItem('mmd-luqman-last-read')||1);document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});playVerse(n)}\nfunction playRandomAyah(){playVerse(Math.floor(Math.random()*34)+1)}
 document.getElementById('verseSearch').addEventListener('input',renderVerses);
 document.getElementById('translationChoice').addEventListener('change',async e=>{
  const st=document.getElementById('verseStatus');if(e.target.value==='rowwad'){verseData.forEach(v=>v.translation=v.translationRowwad);renderVerses();return}
