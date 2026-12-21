@@ -1,0 +1,48 @@
+/* MMD Premium Design System — Hekmat Luqman */
+:root{color-scheme:dark;--mmd-bg:#06130f;--mmd-surface:#0c211a;--mmd-surface-2:#123126;--mmd-gold:#dfc184;--mmd-ivory:#f5edda;--mmd-muted:#b6c7bb;--mmd-line:#dfc18438;--mmd-shadow:0 24px 70px #0005}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background-color:var(--mmd-bg);color:var(--mmd-ivory);font-family:Vazirmatn,Tahoma,sans-serif;text-rendering:optimizeLegibility}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 8% 18%,#2b72501c,transparent 34%),radial-gradient(ellipse at 90% 78%,#c69a4b12,transparent 32%);opacity:.9}
+::selection{background:#dfc18455;color:#fff}
+a{transition:color .2s ease}
+button,input,textarea,select{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--mmd-gold);outline-offset:3px}
+.nav{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px #0002}
+.nav a,.nav button{transition:background .2s,color .2s,border-color .2s,transform .2s}
+.nav a:hover,.nav button:hover{color:var(--mmd-gold)}
+.panel,.card,.feature,.stat,.wisdom,.verse,.page-link,.final,.audio-console,.fact,.install-step{box-shadow:0 14px 36px #0002;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover,.feature:hover,.stat:hover,.page-link:hover,.wisdom:hover{border-color:#dfc18488;box-shadow:0 20px 44px #0004}
+.primary,.ghost,.btn,.pill,.audio,.audio-actions button,.answer{transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.primary:hover,.btn:hover,.audio:hover,.audio-actions button:hover,.answer:hover{transform:translateY(-2px)}
+input,textarea,select,.field{max-width:100%;min-width:0}
+img,video,iframe{max-width:100%}
+.main,.wrap{min-width:0}
+.page-top{position:relative;overflow:hidden}
+.page-top:after{content:"۞";position:absolute;left:4%;top:-58px;font:180px Amiri,serif;color:#dfc1840b;pointer-events:none}
+.hero,.final{isolation:isolate}
+.hero-inner{width:min(100%,920px)}
+.section-head .lead{line-height:2.1}
+.verse{scroll-margin-top:100px}
+.verse:hover{border-color:#dfc18470}
+.arabic{font-feature-settings:"kern";word-spacing:3px}
+.translation{line-height:2.35}
+.audio-console{box-shadow:inset 0 1px #ffffff0a,0 18px 40px #0003}
+.audio-console audio{display:block;max-width:100%}
+.toast{box-shadow:var(--mmd-shadow)}
+/* Dashboard / platform */
+.shell{background:transparent}
+.side{background:linear-gradient(180deg,#071710f5,#06120ff5);border-left-color:var(--mmd-line);box-shadow:10px 0 40px #0002;z-index:5}
+.logo,.avatar{box-shadow:0 8px 24px #0003}
+.main{max-width:1580px}
+.top{padding:8px 0 16px;border-bottom:1px solid #dfc18420}
+.userbox{box-shadow:0 8px 24px #0002}
+.hero{box-shadow:0 22px 55px #0004}
+.stat,.card,.feature,.chatlist,.chatroom,.modalbox{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.item{transition:background .18s,border-color .18s}
+.item:hover{background:#dfc18412;border-color:#dfc18435}
+.field{transition:border-color .2s,box-shadow .2s}
+.field:focus{box-shadow:0 0 0 3px #dfc18418}
+.mobilebar{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -8px 30px #0003}
+@media(max-width:900px){.side{display:none}.mobilebar{display:flex}.main{padding-left:16px;padding-right:16px}}
+@media(max-width:600px){.panel{padding:18px 14px}.top{gap:8px}.top h1{font-size:23px}.hero{border-radius:20px}.mobilebar button{padding:5px 2px}.section-head h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
