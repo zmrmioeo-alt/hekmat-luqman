@@ -16,63 +16,81 @@
 .verse-play{margin-top:10px}
 @media(max-width:520px){.page-links{grid-template-columns:1fr}.page-top{padding:24px 12px}.audio-console{padding:13px}}
 .reciter-note{line-height:1.9}.audio-video{box-shadow:0 12px 36px #0005;border:1px solid #dfc18455}@media(max-width:520px){.audio-video{border-radius:12px}}\n</style><link rel="stylesheet" href="./mmd-premium.css?v=1">
-</head><body><canvas id="stars"></canvas><header class="page-top"><a href="./index.html">MMD · حکمت لقمان</a><h1>آیات و تلاوت</h1><p>سورهٔ مبارکه لقمان · متن کامل ۳۴ آیه و تلاوت منتخب ایرانی</p></header><nav class="nav"><a href="./index.html">خانه</a><a href="./quran.html">آیات و تلاوت</a><a href="./wisdom.html">پنجره‌های حکمت</a><a href="./quiz.html">آزمون</a><a href="./install.html">نصب برنامه</a></nav><main class="wrap"><section class="section reveal" id="verses"><div class="section-head"><div class="kicker">بخش سوم · متن و معنا</div><h2>آیات نورانی سوره لقمان</h2><p class="lead">متن عربی، ترجمه فارسی و تلاوت هر آیه را جداگانه ببین و بشنو.</p></div>
-<div class="panel"><div class="verse-tools"><button class="pill active" id="showArabic" onclick="setVerseMode('arabic')">متن عربی و تلاوت</button><button class="pill" id="showTranslation" onclick="setVerseMode('translation')">ترجمه فارسی</button></div><div class="status" id="verseStatus">در حال آماده‌سازی آیات...</div><div class="translation-tools"><label for="translationChoice">ترجمه:</label><select id="translationChoice"><option value="rowwad">رواد · نسخهٔ ۱.۱.۳ (ذخیره‌شده)</option><option value="fooladvand">فولادوند · دریافت آنلاین</option></select></div><div class="audio-console">
-<h3>تلاوت استاد حامد شاکرنژاد</h3>
-<p class="reciter-note" style="text-align:center;color:#c5d5c9;font-size:12px">قاری ایرانی · تلاوت تلاوت کامل سوره لقمان · ضبط‌شده در نجف اشرف</p>
-<div class="audio-video" style="position:relative;width:100%;min-height:190px;overflow:hidden;border-radius:16px;background:#03100d">
-<iframe src="https://t.me/mjthamedshakernezhad/2075?embed=1" title="تلاوت کامل سوره لقمان با صدای استاد حامد شاکرنژاد" loading="lazy" allow="autoplay; encrypted-media" style="width:100%;height:390px;border:0;background:#03100d"></iframe>
-</div></div>
-<p style="text-align:center;color:#bdcbbf;font-size:12px;margin:12px 0 0">تلاوت کامل سورهٔ لقمان با مدت حدود ۳۲ دقیقه؛ در صورت بارگذاری‌نشدن پخش‌کننده، از پیوند زیر وارد صفحهٔ صوت شو.</p>
-<p style="text-align:center;margin:10px 0 0"><a href="https://t.me/mjthamedshakernezhad/2075" target="_blank" rel="noopener noreferrer" style="color:#dfc184;font-size:12px">باز کردن فایل صوتی کامل تلاوت استاد در کانال</a></p>
-</div><div class="verse-list" id="verseList"></div></div>
-</section></main><footer class="footer">حکمت لقمان · طراحی و اجرا: <strong>MMD</strong></footer><script>
+</head><link rel="stylesheet" href="./mmd-redesign.css?v=1">\n<body>
+<canvas id="stars"></canvas>
+<header class="page-top"><a href="./index.html">MMD · حکمت لقمان</a><h1>آیات و تلاوت</h1><p>سورهٔ مبارکه لقمان · ۳۴ آیه با پخش جداگانه و ترتیبی</p></header>
+<nav class="nav"><a href="./index.html">خانه</a><a href="./platform.html">پلتفرم جامع</a><a href="./quran.html">آیات و تلاوت</a><a href="./wisdom.html">پنجره‌های حکمت</a><a href="./quiz.html">آزمون</a></nav>
+<main class="wrap">
+<section class="section" id="verses">
+<div class="section-head"><div class="kicker">قرآن کریم · سورهٔ ۳۱</div><h2>متن، ترجمه و تلاوت آیه‌به‌آیه</h2><p class="lead">هر آیه را جداگانه پخش کن یا پخش ترتیبی را روشن کن تا تلاوت از آیهٔ انتخاب‌شده ادامه پیدا کند.</p></div>
+<div class="panel">
+<div class="verse-tools"><button class="pill active" id="showBoth" onclick="setVerseMode('both')">عربی و ترجمه</button><button class="pill" id="showArabic" onclick="setVerseMode('arabic')">فقط عربی</button><button class="pill" id="showTranslation" onclick="setVerseMode('translation')">فقط ترجمه</button></div>
+<div class="translation-tools"><label for="reciterChoice">قاری:</label><select id="reciterChoice"><option value="1">مشاری العفاسی</option><option value="2">ابوبکر شاطری</option><option value="3">ناصر القطامی</option><option value="4">یاسر الدوسری</option><option value="5">هانی الرفاعی</option></select><label for="translationChoice">ترجمه:</label><select id="translationChoice"><option value="rowwad">رواد · ذخیره‌شده</option><option value="fooladvand">فولادوند · آنلاین</option></select></div>
+<div class="audio-console" id="playerConsole">
+<h3>پخش‌کنندهٔ هوشمند سورهٔ لقمان</h3>
+<div class="audio-current" id="audioCurrent">برای شروع، یک آیه را انتخاب کن.</div>
+<audio id="quranAudio" preload="none" controls></audio>
+<div class="audio-actions"><button id="playPause" onclick="togglePlayback()">پخش / مکث</button><button onclick="stopPlayback()">توقف</button><button id="sequenceBtn" class="active" onclick="toggleSequence()">پخش ترتیبی: روشن</button><button id="repeatBtn" onclick="toggleRepeat()">تکرار آیه: خاموش</button><button onclick="playVerse(Math.max(1,currentAyah-1))">آیهٔ قبل</button><button onclick="playVerse(Math.min(34,currentAyah+1))">آیهٔ بعد</button></div>
+<div class="audio-status" id="audioStatus" role="status">صوت هر آیه هنگام انتخاب از منبع تلاوت دریافت می‌شود.</div>
+</div>
+<div class="status" id="verseStatus">در حال آماده‌سازی ۳۴ آیه...</div>
+<div class="verse-list" id="verseList"></div>
+</div></section></main>
+<footer class="footer">حکمت لقمان · طراحی و اجرا: <strong>MMD</strong></footer>
+<script>
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-const canvas=document.getElementById('stars');if(canvas){const ctx=canvas.getContext('2d');let stars=[];function resize(){canvas.width=innerWidth;canvas.height=innerHeight;stars=Array.from({length:75},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.3+.3,a:Math.random()*.55+.15,s:Math.random()*.008+.002}))}function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(p=>{p.a+=p.s;if(p.a>.8||p.a<.12)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(232,211,162,'+p.a+')';ctx.fill()});requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();}
-</script><script>
-let verseMode='arabic',verseData=[];
-function setVerseMode(mode){
- verseMode=mode;
- document.getElementById('showArabic').classList.toggle('active',mode==='arabic');
- document.getElementById('showTranslation').classList.toggle('active',mode==='translation');
- renderVerses();
-}
+const canvas=document.getElementById('stars');if(canvas){const ctx=canvas.getContext('2d');let stars=[];function resize(){canvas.width=innerWidth;canvas.height=innerHeight;stars=Array.from({length:55},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.2+.3,a:Math.random()*.5+.15,s:Math.random()*.008+.002}))}function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(p=>{p.a+=p.s;if(p.a>.8||p.a<.12)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(110,231,220,'+p.a+')';ctx.fill()});requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();}
+let verseMode='both',verseData=[],currentAyah=1,sequential=true,repeatOne=false,loadingAudio=false;
+const audio=document.getElementById('quranAudio');
 function faNum(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function setVerseMode(mode){verseMode=mode;['both','arabic','translation'].forEach(x=>{const id=x==='both'?'showBoth':x==='arabic'?'showArabic':'showTranslation';document.getElementById(id).classList.toggle('active',mode===x)});renderVerses()}
 function renderVerses(){
  const box=document.getElementById('verseList');box.replaceChildren();
  verseData.forEach(v=>{
-  const el=document.createElement('article');el.className='verse';
-  const head=document.createElement('div');head.className='vtop';
-  const num=document.createElement('b');num.textContent='آیهٔ '+faNum(v.numberInSurah);
-  const surah=document.createElement('span');surah.textContent='سوره لقمان';
-  head.append(num,surah);el.append(head);
-  if(verseMode==='arabic'){
-   const ar=document.createElement('div');ar.className='arabic';ar.textContent=v.arabic;el.append(ar);
-  }else{
-   const tr=document.createElement('p');tr.className='translation';tr.textContent=v.translation;el.append(tr);
-  }
+  const el=document.createElement('article');el.className='verse'+(v.numberInSurah===currentAyah?' active-verse':'');el.id='verse-'+v.numberInSurah;
+  const head=document.createElement('div');head.className='vtop';const num=document.createElement('b');num.textContent='آیهٔ '+faNum(v.numberInSurah);const surah=document.createElement('span');surah.textContent='سوره لقمان';head.append(num,surah);el.append(head);
+  if(verseMode!=='translation'){const ar=document.createElement('div');ar.className='arabic';ar.textContent=v.arabic;el.append(ar)}
+  if(verseMode!=='arabic'){const tr=document.createElement('p');tr.className='translation';tr.textContent=v.translation;el.append(tr)}
+  const btn=document.createElement('button');btn.className='audio verse-play';btn.textContent='▶ پخش آیه';btn.onclick=()=>playVerse(v.numberInSurah);el.append(btn);
   box.append(el);
  });
- document.getElementById('verseStatus').textContent='۳۴ آیه از فایل داخلی بارگذاری شد.';
+ document.getElementById('verseStatus').textContent='۳۴ آیه از متن ذخیره‌شده بارگذاری شد.';
 }
 async function loadVerses(){
- try{
-  const r=await fetch('./quran-data.json',{cache:'no-store'});if(!r.ok)throw Error('quran-data');
-  const d=await r.json();if(!Array.isArray(d.verses)||d.verses.length!==34)throw Error('verse-count');
-  verseData=d.verses.map((v,i)=>({...v,numberInSurah:i+1,translationRowwad:v.translation,translation:v.translation}));
-  renderVerses();
- }catch(e){document.getElementById('verseStatus').textContent='بارگذاری متن آیات ناموفق بود. صفحه را دوباره بارگذاری کن.'}
+ try{const r=await fetch('./quran-data.json',{cache:'no-store'});if(!r.ok)throw Error('data');const d=await r.json();if(!Array.isArray(d.verses)||d.verses.length!==34)throw Error('count');verseData=d.verses.map((v,i)=>({...v,numberInSurah:i+1,translationRowwad:v.translation,translation:v.translation}));renderVerses()}
+ catch(e){document.getElementById('verseStatus').textContent='بارگذاری متن آیات ناموفق بود؛ اتصال را بررسی و صفحه را تازه‌سازی کن.'}
 }
-document.getElementById('translationChoice').addEventListener('change',async e=>{
- const choice=e.target.value,st=document.getElementById('verseStatus');
- if(choice==='rowwad'){verseData.forEach(v=>v.translation=v.translationRowwad);renderVerses();return}
- st.textContent='در حال دریافت ترجمهٔ فولادوند…';
+async function getAyahAudioUrl(n,reciter){
+ const endpoint='https://quranapi.pages.dev/api/audio/31/'+n+'.json';
+ const response=await fetch(endpoint,{cache:'force-cache'});if(!response.ok)throw Error('audio-api');
+ const data=await response.json();const item=data[String(reciter)];if(!item||!item.url)throw Error('audio-missing');return item.url;
+}
+async function playVerse(n){
+ if(!verseData.length||n<1||n>34)return;
+ currentAyah=n;renderVerses();document.getElementById('audioCurrent').textContent='در حال آماده‌سازی آیهٔ '+faNum(n);
+ document.getElementById('audioStatus').textContent='در حال دریافت فایل صوتی...';loadingAudio=true;
  try{
-  const r=await fetch('https://api.alquran.cloud/v1/surah/31/fa.fooladvand');if(!r.ok)throw Error('translation-api');
-  const d=await r.json();if(String(d.code)!=='200'||!Array.isArray(d.data?.ayahs)||d.data.ayahs.length!==34)throw Error('translation-count');
-  d.data.ayahs.forEach((a,i)=>verseData[i].translation=a.text);
-  renderVerses();st.textContent='ترجمهٔ فولادوند دریافت شد.';
- }catch(err){e.target.value='rowwad';verseData.forEach(v=>v.translation=v.translationRowwad);renderVerses();st.textContent='ترجمهٔ آنلاین در دسترس نبود؛ ترجمهٔ ذخیره‌شدهٔ رواد نمایش داده شد.'}
+  const reciter=document.getElementById('reciterChoice').value;let url;
+  try{url=await getAyahAudioUrl(n,reciter)}
+  catch(err){if(reciter!=='1')throw err;const pad=String(n).padStart(3,'0');url='https://everyayah.com/data/Alafasy_128kbps/031'+pad+'.mp3'}
+  audio.src=url;audio.load();await audio.play();
+  document.getElementById('audioCurrent').textContent='در حال پخش آیهٔ '+faNum(n)+' · '+document.getElementById('reciterChoice').selectedOptions[0].textContent;
+  document.getElementById('audioStatus').textContent='تلاوت در حال پخش است.';
+  document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});
+ }catch(e){document.getElementById('audioStatus').textContent='صوت بارگذاری نشد؛ ممکن است سرویس صوتی در اینترنت فعلی در دسترس نباشد. متن آیه همچنان قابل مطالعه است.'}
+ finally{loadingAudio=false}
+}
+audio.addEventListener('ended',()=>{if(repeatOne){audio.currentTime=0;audio.play().catch(()=>{});return}if(sequential&&currentAyah<34)playVerse(currentAyah+1);else document.getElementById('audioStatus').textContent='تلاوت به پایان رسید.'});
+audio.addEventListener('error',()=>{if(audio.src)document.getElementById('audioStatus').textContent='پخش فایل صوتی ممکن نشد؛ اتصال به منبع صوت را بررسی کن.'});
+function togglePlayback(){if(audio.paused){if(audio.src)audio.play().catch(()=>{});else playVerse(currentAyah)}else audio.pause()}
+function stopPlayback(){audio.pause();audio.currentTime=0;document.getElementById('audioStatus').textContent='پخش متوقف شد.'}
+function toggleSequence(){sequential=!sequential;const b=document.getElementById('sequenceBtn');b.classList.toggle('active',sequential);b.textContent='پخش ترتیبی: '+(sequential?'روشن':'خاموش')}
+function toggleRepeat(){repeatOne=!repeatOne;const b=document.getElementById('repeatBtn');b.classList.toggle('active',repeatOne);b.textContent='تکرار آیه: '+(repeatOne?'روشن':'خاموش')}
+document.getElementById('translationChoice').addEventListener('change',async e=>{
+ const st=document.getElementById('verseStatus');if(e.target.value==='rowwad'){verseData.forEach(v=>v.translation=v.translationRowwad);renderVerses();return}
+ st.textContent='در حال دریافت ترجمهٔ فولادوند...';
+ try{const r=await fetch('https://api.alquran.cloud/v1/surah/31/fa.fooladvand');if(!r.ok)throw Error('translation');const d=await r.json();if(String(d.code)!=='200'||d.data?.ayahs?.length!==34)throw Error('count');d.data.ayahs.forEach((a,i)=>verseData[i].translation=a.text);renderVerses();st.textContent='ترجمهٔ فولادوند دریافت شد.'}
+ catch(err){e.target.value='rowwad';verseData.forEach(v=>v.translation=v.translationRowwad);renderVerses();st.textContent='ترجمهٔ آنلاین در دسترس نبود؛ ترجمهٔ ذخیره‌شده نمایش داده شد.'}
 });
 loadVerses();
-</script></body></html>
+</script></body>
