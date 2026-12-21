@@ -146,16 +146,13 @@ async function playVerse(n){
  if(!verseData.length||n<1||n>34)return;
  const edition=document.getElementById('reciterChoice').value;
  if(edition==='ar.islamsobhi'){
-  currentAyah=1;renderVerses();markRead(n);
+  currentAyah=n;renderVerses();markRead(n);
   const token=++audioRequest;
   audio.pause();audio.removeAttribute('src');audio.load();
-  audioSources=[];audioSourceIndex=0;
-  const url='https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/031.mp3';
-  document.getElementById('audioCurrent').textContent='سورهٔ لقمان · تلاوت کامل استاد اسلام صبحی';
-  document.getElementById('audioStatus').textContent='تلاوت اسلام صبحی به‌صورت فایل کامل سوره پخش می‌شود؛ پخش جداگانهٔ آیه‌ها برای این نسخه موجود نیست.';
-  const direct=document.getElementById('audioDirectLink');direct.href=url;direct.style.display='inline-block';
-  audio.src=url;audio.load();
-  audio.play().then(()=>{if(token===audioRequest)document.getElementById('audioStatus').textContent='در حال پخش تلاوت کامل سورهٔ لقمان با صدای استاد اسلام صبحی.'}).catch(()=>{if(token===audioRequest)document.getElementById('audioStatus').textContent='برای شروع تلاوت، دکمهٔ پخش روی نوار صوت را لمس کن.'});
+  audioSources=['https://server14.mp3quran.net/download/islam/Rewayat-Hafs-A-n-Assem/031.mp3','https://cdn.mp3quran.net/audio/islam-sobhi/r1/031.mp3'];audioSourceIndex=0;
+  document.getElementById('audioCurrent').textContent='تلاوت کامل سورهٔ لقمان · استاد اسلام صبحی';
+  document.getElementById('audioStatus').textContent='در حال اتصال به فایل رسمی تلاوت کامل سوره؛ این نسخه پخش آیه‌به‌آیه ندارد.';
+  tryNextAudio(token);
   document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});
   return;
  }
@@ -201,12 +198,13 @@ function tryNextAudio(token){
   else document.getElementById('audioStatus').textContent='پخش خودکار انجام نشد؛ دکمهٔ پخش را بزن یا فایل مستقیم را باز کن.';
  });
 }
-audio.addEventListener('ended',()=>{if(repeatOne){audio.currentTime=0;audio.play().catch(()=>{});return}if(document.getElementById('reciterChoice').value==='ar.islamsobhi'){document.getElementById('audioStatus').textContent='تلاوت کامل سورهٔ لقمان به پایان رسید.';return}if(sequential&&currentAyah<34)playVerse(currentAyah+1);else document.getElementById('audioStatus').textContent='تلاوت به پایان رسید.'});
-audio.addEventListener('error',()=>{if(audioSources.length&&audioSourceIndex<audioSources.length)tryNextAudio(audioRequest);else if(audioSources.length)document.getElementById('audioStatus').textContent='منابع صوتی پاسخ ندادند؛ اتصال به میزبان فایل صوتی را بررسی کن.'});
+audio.addEventListener('ended',()=>{if(repeatOne){audio.currentTime=0;audio.play().catch(()=>{});return}if(document.getElementById('reciterChoice').value==='ar.islamsobhi'){document.getElementById('audioStatus').textContent='تلاوت کامل سورهٔ لقمان با صدای استاد اسلام صبحی به پایان رسید.';return}if(sequential&&currentAyah<34)playVerse(currentAyah+1);else document.getElementById('audioStatus').textContent='تلاوت به پایان رسید.'});
+audio.addEventListener('error',()=>{if(audioSources.length&&audioSourceIndex<audioSources.length)tryNextAudio(audioRequest);else if(audioSources.length)document.getElementById('audioStatus').textContent='اتصال به فایل صوتی برقرار نشد؛ ممکن است میزبان از اینترنت فعلی در دسترس نباشد. لینک مستقیم را امتحان کن.'});
 document.getElementById('reciterChoice').addEventListener('change',()=>{
- const info=reciterInfo[document.getElementById('reciterChoice').value];
- document.getElementById('audioCurrent').textContent=info?info.name:'قاری انتخاب‌شده';
- document.getElementById('audioStatus').textContent='قاری عوض شد؛ برای شنیدن، آیهٔ موردنظر را پخش کن.';
+ const edition=document.getElementById('reciterChoice').value;
+ const info=reciterInfo[edition];
+ document.getElementById('audioCurrent').textContent=edition==='ar.islamsobhi'?'استاد اسلام صبحی · تلاوت کامل سورهٔ لقمان':(info?info.name:'قاری انتخاب‌شده');
+ document.getElementById('audioStatus').textContent=edition==='ar.islamsobhi'?'برای شنیدن تلاوت کامل، دکمهٔ پخش یکی از آیه‌ها را بزن.':'قاری عوض شد؛ برای شنیدن، آیهٔ موردنظر را پخش کن.';
 });
 function togglePlayback(){if(audio.paused){if(audio.src)audio.play().catch(()=>playVerse(currentAyah));else playVerse(currentAyah)}else audio.pause()}
 function stopPlayback(){audioRequest++;audioSources=[];audioSourceIndex=0;audio.pause();audio.removeAttribute('src');audio.load();document.getElementById('audioStatus').textContent='پخش متوقف شد.'}
