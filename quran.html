@@ -74,34 +74,75 @@ async function loadVerses(){
  try{const r=await fetch('./quran-data.json',{cache:'no-store'});if(!r.ok)throw Error('data');const d=await r.json();if(!Array.isArray(d.verses)||d.verses.length!==34)throw Error('count');verseData=d.verses.map((v,i)=>({...v,numberInSurah:i+1,translationRowwad:v.translation,translation:v.translation}));renderVerses();updateProgress()}
  catch(e){document.getElementById('verseStatus').textContent='بارگذاری متن آیات ناموفق بود؛ اتصال را بررسی و صفحه را تازه‌سازی کن.'}
 }
-function makeAudioSources(v,edition){
- const info=reciterInfo[edition],global=v.globalNumber;
- const bitrates=info.bitrate===192?[192,128,64]:info.bitrate===48?[48,64,32]:[128,64,48];
- const urls=bitrates.map(rate=>'https://cdn.islamic.network/quran/audio/'+rate+'/'+edition+'/'+global+'.mp3');
- urls.push('https://cdn.alislam.ru/quran/audio/'+bitrates[0]+'/'+edition+'/'+global+'.mp3');
- if(edition==='ar.alafasy'){const local='031'+String(v.numberInSurah).padStart(3,'0')+'.mp3';urls.push('https://everyayah.com/data/Alafasy_128kbps/'+local)}
- return [...new Set(urls)];
+const editionAudioCache=new Map();
+async function getEditionAudio(edition){
+ if(editionAudioCache.has(edition))return editionAudioCache.get(edition);
+ const promise=(async()=>{
+  const response=await fetch('https://api.alquran.cloud/v1/surah/31/'+encodeURIComponent(edition),{cache:'force-cache'});
+  if(!response.ok)throw new Error('audio-api');
+  const payload=await response.json();
+  const ayahs=payload?.data?.ayahs;
+  if(String(payload?.code)!=='200'||!Array.isArray(ayahs)||ayahs.length!==34)throw new Error('audio-data');
+  return ayahs.map(a=>a.audio).filter(Boolean);
+ })();
+ editionAudioCache.set(edition,promise);
+ try{return await promise}catch(error){editionAudioCache.delete(edition);throw error}
 }
-function tryNextAudio(token){
- if(token!==audioRequest)return;
- if(audioSourceIndex>=audioSources.length){document.getElementById('audioStatus').textContent='اینترنت به منابع صوتی دسترسی ندارد یا فایل دریافت نشد. متن آیات و امکانات مطالعه همچنان فعال‌اند.';return}
- const url=audioSources[audioSourceIndex++];document.getElementById('audioStatus').textContent='در حال امتحان منبع صوتی '+audioSourceIndex+' از '+audioSources.length+'...';
- const direct=document.getElementById('audioDirectLink');direct.href=url;direct.style.display='inline-block';
- audio.src=url;audio.load();
- const p=audio.play();if(p&&p.catch)p.catch(err=>{if(token!==audioRequest)return;if(err.name==='NotAllowedError')document.getElementById('audioStatus').textContent='مرورگر اجازهٔ پخش خودکار نداد؛ دکمهٔ پخش روی نوار صوت را لمس کن.'});
+function fallbackAudioSources(v,edition){
+ const rates=edition==='ar.parhizgar'?[64,48,40,32]:[128,64,48,40,32];
+ return rates.map(rate=>'https://cdn.islamic.network/quran/audio/'+rate+'/'+edition+'/'+v.globalNumber+'.mp3');
 }
 async function playVerse(n){
  if(!verseData.length||n<1||n>34)return;
  const v=verseData.find(x=>x.numberInSurah===n);if(!v)return;
  currentAyah=n;renderVerses();markRead(n);
- document.getElementById('audioCurrent').textContent='آیهٔ '+faNum(n)+' · '+reciterInfo[document.getElementById('reciterChoice').value].name;
- document.getElementById('audioStatus').textContent='در حال آماده‌سازی فایل صوتی...';
- const token=++audioRequest,edition=document.getElementById('reciterChoice').value;
- audioSources=makeAudioSources(v,edition);audioSourceIndex=0;tryNextAudio(token);
+ const edition=document.getElementById('reciterChoice').value;
+ const info=reciterInfo[edition];
+ if(!info){document.getElementById('audioStatus').textContent='این قاری هنوز فایل صوتی تأییدشده ندارد.';return}
+ document.getElementById('audioCurrent').textContent='آیهٔ '+faNum(n)+' · '+info.name;
+ document.getElementById('audioStatus').textContent='در حال دریافت نشانی معتبر صوت...';
+ const token=++audioRequest;
+ audio.pause();audio.removeAttribute('src');audio.load();
+ audioSources=[];audioSourceIndex=0;
+ try{
+  const urls=await getEditionAudio(edition);
+  if(token!==audioRequest)return;
+  const url=urls[n-1];
+  if(url)audioSources=[url,...fallbackAudioSources(v,edition)];
+  else audioSources=fallbackAudioSources(v,edition);
+ }catch(error){
+  if(token!==audioRequest)return;
+  audioSources=fallbackAudioSources(v,edition);
+ }
+ tryNextAudio(token);
  document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});
 }
+function tryNextAudio(token){
+ if(token!==audioRequest)return;
+ if(audioSourceIndex>=audioSources.length){
+  document.getElementById('audioStatus').textContent='پخش نشد؛ احتمالاً میزبان صوتی در اینترنت شما در دسترس نیست. نشانی مستقیم فایل را هم می‌توانی امتحان کنی.';
+  return;
+ }
+ const url=audioSources[audioSourceIndex++];
+ document.getElementById('audioStatus').textContent='در حال بارگذاری تلاوت...';
+ const direct=document.getElementById('audioDirectLink');direct.href=url;direct.style.display='inline-block';
+ audio.src=url;audio.load();
+ const p=audio.play();
+ if(p&&p.catch)p.catch(error=>{
+  if(token!==audioRequest)return;
+  if(error.name==='NotAllowedError'){
+   document.getElementById('audioStatus').textContent='برای شروع صدا، دکمهٔ پخش روی نوار صوت را لمس کن.';
+  }else if(audioSourceIndex<audioSources.length)tryNextAudio(token);
+  else document.getElementById('audioStatus').textContent='پخش خودکار انجام نشد؛ دکمهٔ پخش را بزن یا فایل مستقیم را باز کن.';
+ });
+}
 audio.addEventListener('ended',()=>{if(repeatOne){audio.currentTime=0;audio.play().catch(()=>{});return}if(sequential&&currentAyah<34)playVerse(currentAyah+1);else document.getElementById('audioStatus').textContent='تلاوت به پایان رسید.'});
-audio.addEventListener('error',()=>{if(audioSources.length&&audioSourceIndex<audioSources.length)tryNextAudio(audioRequest);else if(audioSources.length)document.getElementById('audioStatus').textContent='همهٔ آدرس‌های صوتی امتحان شدند؛ دسترسی اینترنت به میزبان‌های صوتی را بررسی کن.'});
+audio.addEventListener('error',()=>{if(audioSources.length&&audioSourceIndex<audioSources.length)tryNextAudio(audioRequest);else if(audioSources.length)document.getElementById('audioStatus').textContent='منابع صوتی پاسخ ندادند؛ اتصال به میزبان فایل صوتی را بررسی کن.'});
+document.getElementById('reciterChoice').addEventListener('change',()=>{
+ const info=reciterInfo[document.getElementById('reciterChoice').value];
+ document.getElementById('audioCurrent').textContent=info?info.name:'قاری انتخاب‌شده';
+ document.getElementById('audioStatus').textContent='قاری عوض شد؛ برای شنیدن، آیهٔ موردنظر را پخش کن.';
+});
 function togglePlayback(){if(audio.paused){if(audio.src)audio.play().catch(()=>playVerse(currentAyah));else playVerse(currentAyah)}else audio.pause()}
 function stopPlayback(){audioRequest++;audioSources=[];audioSourceIndex=0;audio.pause();audio.removeAttribute('src');audio.load();document.getElementById('audioStatus').textContent='پخش متوقف شد.'}
 function toggleSequence(){sequential=!sequential;const b=document.getElementById('sequenceBtn');b.classList.toggle('active',sequential);b.textContent='پخش ترتیبی: '+(sequential?'روشن':'خاموش')}
