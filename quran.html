@@ -21,7 +21,7 @@
 <body>
 <canvas id="stars"></canvas>
 <header class="page-top"><a href="./index.html">MMD · حکمت لقمان</a><h1>آیات و تلاوت</h1><p>سورهٔ مبارکه لقمان · ۳۴ آیه با پخش جداگانه و ترتیبی</p></header>
-<nav class="nav"><a href="./index.html">خانه</a><a href="./platform.html">پلتفرم جامع</a><a href="./quran.html">آیات و تلاوت</a><a href="./wisdom.html">پنجره‌های حکمت</a><a href="./quiz.html">آزمون</a></nav>
+<nav class="nav"><a href="./index.html">خانه</a><a href="./platform.html">پلتفرم جامع</a><a href="./quran.html">آیات و تلاوت</a><a href="./wisdom.html">پنجره‌های حکمت</a><a href="./quiz.html">آزمون</a><a href="./study.html">دفتر مطالعه</a></nav>
 <main class="wrap">
 <section class="section" id="verses">
 <div class="section-head"><div class="kicker">قرآن کریم · سورهٔ ۳۱</div><h2>متن، ترجمه و تلاوت آیه‌به‌آیه</h2><p class="lead">هر آیه را جداگانه پخش کن یا پخش ترتیبی را روشن کن تا تلاوت از آیهٔ انتخاب‌شده ادامه پیدا کند.</p></div>
@@ -66,6 +66,36 @@ const reciterInfo={
  'ar.muhammadjibreel':{name:'استاد محمد جبریل',bitrate:128},
  'ar.aymanswoaid':{name:'استاد ایمن سوید',bitrate:128}
 };
+async function loadLiveReciters(){
+ const select=document.getElementById('reciterChoice');
+ const status=document.getElementById('audioStatus');
+ const selected=select.value;
+ try{
+  const response=await fetch('https://api.alquran.cloud/v1/edition?format=audio&language=ar&type=versebyverse',{cache:'no-store'});
+  if(!response.ok)throw new Error('reciter-list');
+  const payload=await response.json();
+  const editions=Array.isArray(payload?.data)?payload.data.filter(x=>x&&x.identifier&&x.format==='audio'&&x.type==='versebyverse'&&x.language==='ar'):[];
+  if(String(payload?.code)!=='200'||!editions.length)throw new Error('reciter-list-empty');
+  const unique=new Map();
+  editions.forEach(item=>unique.set(item.identifier,item));
+  const sorted=[...unique.values()].sort((a,b)=>(a.name||a.englishName||'').localeCompare(b.name||b.englishName||'','ar'));
+  select.replaceChildren();
+  sorted.forEach(item=>{
+   const option=document.createElement('option');
+   option.value=item.identifier;
+   const label=(item.name||item.englishName||item.identifier)+(item.englishName&&item.name?' · '+item.englishName:'');
+   option.textContent=label;
+   select.append(option);
+   reciterInfo[item.identifier]={name:item.name||item.englishName||item.identifier,bitrate:128};
+  });
+  if(unique.has(selected))select.value=selected;
+  else if(unique.has('ar.parhizgar'))select.value='ar.parhizgar';
+  else select.selectedIndex=0;
+  status.textContent='فهرست زندهٔ قاری‌ها بارگذاری شد: '+sorted.length+' تلاوت آیه‌به‌آیه.';
+ }catch(error){
+  status.textContent='فهرست آنلاین قاری‌ها در دسترس نیست؛ قاری‌های ذخیره‌شده همچنان قابل انتخاب‌اند.';
+ }
+}
 function faNum(n){return String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 function setVerseMode(mode){verseMode=mode;['both','arabic','translation'].forEach(x=>{const id=x==='both'?'showBoth':x==='arabic'?'showArabic':'showTranslation';document.getElementById(id).classList.toggle('active',mode===x)});renderVerses()}
 function saveFavorites(){localStorage.setItem('mmd-luqman-favorites',JSON.stringify([...favorites]))}
@@ -178,5 +208,6 @@ document.getElementById('translationChoice').addEventListener('change',async e=>
  try{const r=await fetch('https://api.alquran.cloud/v1/surah/31/fa.fooladvand');if(!r.ok)throw Error('translation');const d=await r.json();if(String(d.code)!=='200'||d.data?.ayahs?.length!==34)throw Error('count');d.data.ayahs.forEach((a,i)=>verseData[i].translation=a.text);renderVerses();st.textContent='ترجمهٔ فولادوند دریافت شد.'}
  catch(err){e.target.value='rowwad';verseData.forEach(v=>v.translation=v.translationRowwad);renderVerses();st.textContent='ترجمهٔ آنلاین در دسترس نبود؛ ترجمهٔ ذخیره‌شده نمایش داده شد.'}
 });
+loadLiveReciters();
 loadVerses();
 </script></body>
