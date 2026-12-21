@@ -1,0 +1,63 @@
+/* MMD Hekmat Luqman — complete visual redesign */
+:root{color-scheme:dark;--mmd-bg:#071522;--mmd-surface:#102638;--mmd-surface2:#15394b;--mmd-accent:#45d6c5;--mmd-accent2:#78eee0;--mmd-cream:#e8f4ef;--mmd-muted:#a9c3c4;--mmd-line:#45d6c544;--mmd-shadow:0 22px 65px #020b13a8}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:#071522!important;color:var(--mmd-cream)!important;font-family:Vazirmatn,Tahoma,sans-serif!important;background-image:radial-gradient(ellipse at 12% 8%,#126b7650,transparent 32%),radial-gradient(ellipse at 88% 72%,#174c6b45,transparent 34%),linear-gradient(145deg,#071522,#0b2030 55%,#07131f)!important}
+body:before,body:after{opacity:.28!important}
+::selection{background:#45d6c577;color:#fff}
+a{color:var(--mmd-accent2)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--mmd-accent);outline-offset:3px}
+.hero{min-height:82svh!important;background:radial-gradient(ellipse at 50% 40%,#45d6c51b,transparent 45%),linear-gradient(145deg,#0c2739,#081723 72%)!important;border-bottom:1px solid var(--mmd-line)}
+.hero:before{border-color:#45d6c533!important;box-shadow:0 0 0 22px #45d6c50b,0 0 0 55px #45d6c507,0 0 100px #45d6c51a!important}
+.hero:after{background:linear-gradient(180deg,transparent,#071522 75%),radial-gradient(ellipse at 50% 100%,#45d6c52a,transparent 68%)!important}
+.hero h1,.page-top h1,.section h2,.final h2{color:#e7fbf7!important;text-shadow:0 0 35px #45d6c533!important}
+.bism,.quote,.final p{color:#b9f4e9!important}
+.eyebrow,.kicker,.brand,.mmd-sign,.mmd-seal{color:var(--mmd-accent2)!important}
+.mmd-seal{border-color:var(--mmd-accent)!important;box-shadow:0 0 0 7px #45d6c512,0 0 35px #45d6c52a!important}
+.mmd-seal:before,.mmd-seal:after{border-color:#45d6c555!important}
+.mmd-sign{border-color:#45d6c566!important;background:#0b2433cc!important}
+.primary{background:linear-gradient(135deg,#8af3e4,#28b9b2)!important;border-color:#72e8db!important;color:#05252b!important;box-shadow:0 12px 35px #1bb9b455!important}
+.ghost{border-color:#45d6c577!important;color:#c5f7ef!important;background:#45d6c511!important}
+.nav{background:#071522ed!important;border-bottom:1px solid var(--mmd-line)!important;box-shadow:0 12px 35px #020b1380!important;backdrop-filter:blur(20px)}
+.nav a,.nav button{color:#c3d9dc!important;border-radius:13px!important}
+.nav a:hover,.nav button:hover,.nav .active{background:#45d6c51c!important;color:#8af3e4!important}
+.wrap{max-width:1240px!important}
+.panel,.fact,.wisdom,.verse,.page-link,.final,.audio-console,.install-step,.card,.feature,.stat,.notice,.chatlist,.chatroom,.modalbox{background:linear-gradient(145deg,#123247eF,#0b1e2cf5)!important;border:1px solid #45d6c52c!important;border-radius:22px!important;box-shadow:var(--mmd-shadow)!important}
+.panel{padding:clamp(18px,3vw,34px)!important}
+.fact,.stat{background:#102b3b!important}
+.fact strong,.wisdom .n,.score,.tag{color:var(--mmd-accent2)!important}
+.fact span,.lead,.wisdom p,.translation,.page-link span,.muted,.footer,.hero-sub{color:#b5cbce!important}
+.wisdom:hover,.page-link:hover,.verse:hover,.feature:hover,.card:hover{transform:translateY(-4px);border-color:#45d6c588!important;box-shadow:0 25px 55px #020b13b5!important}
+.wisdom h3,.section h2,.audio-console h3,.page-link b,.q h3{color:#d9fbf4!important}
+.verse{background:linear-gradient(145deg,#102d40,#0b1e2c)!important;scroll-margin-top:110px}
+.verse.active-verse{border-color:#45d6c5!important;box-shadow:0 0 0 2px #45d6c533,0 20px 50px #020b13!important}
+.arabic{color:#f1fffb!important;text-shadow:0 0 20px #45d6c51c}
+.translation{color:#c3d5d6!important}
+.pill,.audio,.audio-actions button,.answer{border-color:#45d6c555!important;background:#45d6c511!important;color:#c7f6ee!important}
+.pill.active,.audio-actions button.active,.answer.selected{background:#45d6c5!important;color:#06262b!important}
+.audio-console{background:linear-gradient(135deg,#10374a,#0a1d2b)!important}
+.audio-console audio{accent-color:#45d6c5}
+.audio-actions button:hover,.audio:hover,.answer:hover{border-color:#45d6c5!important}
+.page-top{background:linear-gradient(120deg,#0b2639,#104452 55%,#0b2639)!important;border-bottom:1px solid var(--mmd-line)!important}
+.page-top a{color:#8af3e4!important}
+.page-top:after{color:#45d6c510!important}
+.page-link{background:linear-gradient(145deg,#12394b,#0b2131)!important;color:#d9fbf4!important}
+.final{background:radial-gradient(ellipse at center,#145063,#081b29 72%)!important}
+.final:before{color:#45d6c510!important}
+.footer strong{color:#8af3e4!important}
+.translation-tools select,.field,input,textarea,select{background-color:#0b2433!important;color:#e8f4ef!important;border-color:#45d6c544!important}
+.side{background:linear-gradient(180deg,#081b29f8,#061522f8)!important;border-left:1px solid #45d6c533!important}
+.side .logo{background:linear-gradient(135deg,#8af3e4,#168b91)!important;color:#06252b!important}
+.side nav button{color:#bcd2d5!important;border-radius:13px!important}
+.side nav button.active,.side nav button:hover{background:#45d6c51b!important;color:#8af3e4!important}
+.top{border-bottom-color:#45d6c52b!important}
+.top h1{color:#e6fbf6!important}
+.userbox,.avatar,.mobilebar{background:#102b3b!important;border-color:#45d6c544!important}
+.btn{background:linear-gradient(135deg,#8af3e4,#28b9b2)!important;color:#05252b!important;border:1px solid #72e8db!important;border-radius:13px!important}
+.btn.ghost,.btn.soft{background:#45d6c512!important;color:#bdf5ec!important;border-color:#45d6c555!important}
+.notice{color:#c3d9dc!important}
+.item{border-color:#45d6c522!important;color:#d9efeb!important}
+.item:hover{background:#45d6c512!important}
+.mobilebar{border-top:1px solid #45d6c544!important}
+@media(max-width:800px){.hero{min-height:75svh!important}.wrap{padding-inline:14px!important}.section{padding:38px 0!important}.panel{border-radius:18px!important}}
+@media(max-width:520px){.hero{min-height:78svh!important}.hero:before{width:90vw!important;height:90vw!important}.nav{gap:3px!important;padding:8px 5px!important}.nav a{padding:7px 9px!important;font-size:11px!important}.panel{padding:17px 13px!important}.arabic{font-size:26px!important}.page-top{padding:25px 12px!important}.verse{padding:15px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
