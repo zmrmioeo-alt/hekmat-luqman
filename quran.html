@@ -144,6 +144,21 @@ function fallbackAudioSources(v,edition){
 }
 async function playVerse(n){
  if(!verseData.length||n<1||n>34)return;
+ const edition=document.getElementById('reciterChoice').value;
+ if(edition==='ar.islamsobhi'){
+  currentAyah=1;renderVerses();markRead(n);
+  const token=++audioRequest;
+  audio.pause();audio.removeAttribute('src');audio.load();
+  audioSources=[];audioSourceIndex=0;
+  const url='https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/031.mp3';
+  document.getElementById('audioCurrent').textContent='سورهٔ لقمان · تلاوت کامل استاد اسلام صبحی';
+  document.getElementById('audioStatus').textContent='تلاوت اسلام صبحی به‌صورت فایل کامل سوره پخش می‌شود؛ پخش جداگانهٔ آیه‌ها برای این نسخه موجود نیست.';
+  const direct=document.getElementById('audioDirectLink');direct.href=url;direct.style.display='inline-block';
+  audio.src=url;audio.load();
+  audio.play().then(()=>{if(token===audioRequest)document.getElementById('audioStatus').textContent='در حال پخش تلاوت کامل سورهٔ لقمان با صدای استاد اسلام صبحی.'}).catch(()=>{if(token===audioRequest)document.getElementById('audioStatus').textContent='برای شروع تلاوت، دکمهٔ پخش روی نوار صوت را لمس کن.'});
+  document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});
+  return;
+ }
  const v=verseData.find(x=>x.numberInSurah===n);if(!v)return;
  currentAyah=n;renderVerses();markRead(n);
  const edition=document.getElementById('reciterChoice').value;
@@ -186,7 +201,7 @@ function tryNextAudio(token){
   else document.getElementById('audioStatus').textContent='پخش خودکار انجام نشد؛ دکمهٔ پخش را بزن یا فایل مستقیم را باز کن.';
  });
 }
-audio.addEventListener('ended',()=>{if(repeatOne){audio.currentTime=0;audio.play().catch(()=>{});return}if(sequential&&currentAyah<34)playVerse(currentAyah+1);else document.getElementById('audioStatus').textContent='تلاوت به پایان رسید.'});
+audio.addEventListener('ended',()=>{if(repeatOne){audio.currentTime=0;audio.play().catch(()=>{});return}if(document.getElementById('reciterChoice').value==='ar.islamsobhi'){document.getElementById('audioStatus').textContent='تلاوت کامل سورهٔ لقمان به پایان رسید.';return}if(sequential&&currentAyah<34)playVerse(currentAyah+1);else document.getElementById('audioStatus').textContent='تلاوت به پایان رسید.'});
 audio.addEventListener('error',()=>{if(audioSources.length&&audioSourceIndex<audioSources.length)tryNextAudio(audioRequest);else if(audioSources.length)document.getElementById('audioStatus').textContent='منابع صوتی پاسخ ندادند؛ اتصال به میزبان فایل صوتی را بررسی کن.'});
 document.getElementById('reciterChoice').addEventListener('change',()=>{
  const info=reciterInfo[document.getElementById('reciterChoice').value];
