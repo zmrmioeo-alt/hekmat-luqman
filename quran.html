@@ -133,7 +133,7 @@ async function getEditionAudio(edition){
   const payload=await response.json();
   const ayahs=payload?.data?.ayahs;
   if(String(payload?.code)!=='200'||!Array.isArray(ayahs)||ayahs.length!==34)throw new Error('audio-data');
-  return ayahs.map(a=>a.audio).filter(Boolean);
+  return ayahs.map(a=>a.audio||null);
  })();
  editionAudioCache.set(edition,promise);
  try{return await promise}catch(error){editionAudioCache.delete(edition);throw error}
