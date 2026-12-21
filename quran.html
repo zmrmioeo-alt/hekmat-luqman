@@ -90,8 +90,9 @@ function tryNextAudio(token){
  if(token!==audioRequest)return;
  if(audioSourceIndex>=audioSources.length){document.getElementById('audioStatus').textContent='اینترنت به منابع صوتی دسترسی ندارد یا فایل دریافت نشد. متن آیات و امکانات مطالعه همچنان فعال‌اند.';return}
  const url=audioSources[audioSourceIndex++];document.getElementById('audioStatus').textContent='در حال امتحان منبع صوتی '+audioSourceIndex+' از '+audioSources.length+'...';
+ const direct=document.getElementById('audioDirectLink');direct.href=url;direct.style.display='inline-block';
  audio.src=url;audio.load();
- const p=audio.play();if(p&&p.catch)p.catch(err=>{if(token!==audioRequest)return;if(err.name==='NotAllowedError'){document.getElementById('audioStatus').textContent='مرورگر اجازهٔ پخش خودکار نداد؛ دکمهٔ پخش روی نوار صوت را لمس کن.'}else tryNextAudio(token)});
+ const p=audio.play();if(p&&p.catch)p.catch(err=>{if(token!==audioRequest)return;if(err.name==='NotAllowedError')document.getElementById('audioStatus').textContent='مرورگر اجازهٔ پخش خودکار نداد؛ دکمهٔ پخش روی نوار صوت را لمس کن.'});
 }
 async function playVerse(n){
  if(!verseData.length||n<1||n>34)return;
