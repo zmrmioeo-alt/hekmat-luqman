@@ -46,6 +46,7 @@ footer{text-align:center;color:#9fb3a6;font-size:12px;padding:25px}
 </div>
 </main><footer>حکمت لقمان · طراحی و اجرا: MMD</footer>
 <script>
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 const plan=['آیات ۱ تا ۵ را بخوان و به ترجمه توجه کن.','آیات ۶ تا ۱۱ را بخوان و یک نکته یادداشت کن.','آیات ۱۲ تا ۱۵ را بخوان؛ دربارهٔ شکر و احترام فکر کن.','آیات ۱۶ تا ۱۹ را بخوان و پیام‌های رفتاری را پیدا کن.','آیات ۲۰ تا ۲۵ را بخوان و واژه‌های ناآشنا را یادداشت کن.','آیات ۲۶ تا ۳۲ را بخوان و نکته‌های تازه را مرور کن.','آیات ۳۳ و ۳۴ را بخوان و یادداشت‌های هفته را جمع‌بندی کن.'];
 const taskKey='mmd-luqman-study-tasks-v1',noteKey='mmd-luqman-reflections-v1';let done=JSON.parse(localStorage.getItem(taskKey)||'[]'),notes=JSON.parse(localStorage.getItem(noteKey)||'[]');
 function renderTasks(){const root=document.getElementById('tasks');root.innerHTML='';plan.forEach((t,i)=>{const label=document.createElement('label');label.className='task';const cb=document.createElement('input');cb.type='checkbox';cb.checked=done.includes(i);cb.addEventListener('change',()=>{done=cb.checked?[...done,i]:done.filter(x=>x!==i);localStorage.setItem(taskKey,JSON.stringify(done));renderTasks()});const span=document.createElement('span');span.textContent='روز '+(i+1)+' · '+t;label.append(cb,span);root.append(label)});document.getElementById('progressBar').style.width=(done.length/7*100)+'%';document.getElementById('progressText').textContent=done.length+' از ۷ گام انجام شده'}
