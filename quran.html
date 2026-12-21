@@ -110,7 +110,7 @@ function renderVerses(){
   if(verseMode!=='translation'){const ar=document.createElement('div');ar.className='arabic';ar.textContent=v.arabic;el.append(ar)}
   if(verseMode!=='arabic'){const tr=document.createElement('p');tr.className='translation';tr.textContent=v.translation;el.append(tr)}
   const actions=document.createElement('div');actions.className='verse-actions';
-  const btn=document.createElement('button');btn.className='audio verse-play';btn.textContent='▶ پخش آیه';btn.onclick=()=>playVerse(v.numberInSurah);
+  const btn=document.createElement('button');btn.className='audio verse-play';btn.textContent=document.getElementById('reciterChoice').value==='ar.islamsobhi'?'▶ پخش تلاوت کامل سوره':'▶ پخش آیه';btn.onclick=()=>playVerse(v.numberInSurah);
   const fav=document.createElement('button');fav.className='pill';fav.textContent=favorites.has(v.numberInSurah)?'★ نشان‌شده':'☆ ذخیره آیه';fav.onclick=()=>{favorites.has(v.numberInSurah)?favorites.delete(v.numberInSurah):favorites.add(v.numberInSurah);saveFavorites();renderVerses()};
   const note=document.createElement('button');note.className='pill';note.textContent='✎ یادداشت تدبر';note.onclick=()=>{const saved=JSON.parse(localStorage.getItem('mmd-luqman-notes')||'{}');const value=prompt('یادداشت شخصی برای آیهٔ '+faNum(v.numberInSurah)+':',saved[v.numberInSurah]||'');if(value===null)return;if(value.trim())saved[v.numberInSurah]=value.trim();else delete saved[v.numberInSurah];localStorage.setItem('mmd-luqman-notes',JSON.stringify(saved));renderVerses()};
   const copy=document.createElement('button');copy.className='pill';copy.textContent='کپی آیه و ترجمه';copy.onclick=async()=>{const text=v.arabic+'\\n'+v.translation+'\\n— سوره لقمان، آیه '+v.numberInSurah;try{await navigator.clipboard.writeText(text);document.getElementById('audioStatus').textContent='متن آیه و ترجمه کپی شد.'}catch(e){document.getElementById('audioStatus').textContent='کپی خودکار در این مرورگر پشتیبانی نشد.'}};
@@ -204,7 +204,8 @@ document.getElementById('reciterChoice').addEventListener('change',()=>{
  const edition=document.getElementById('reciterChoice').value;
  const info=reciterInfo[edition];
  document.getElementById('audioCurrent').textContent=edition==='ar.islamsobhi'?'استاد اسلام صبحی · تلاوت کامل سورهٔ لقمان':(info?info.name:'قاری انتخاب‌شده');
- document.getElementById('audioStatus').textContent=edition==='ar.islamsobhi'?'برای شنیدن تلاوت کامل، دکمهٔ پخش یکی از آیه‌ها را بزن.':'قاری عوض شد؛ برای شنیدن، آیهٔ موردنظر را پخش کن.';
+ document.getElementById('audioStatus').textContent=edition==='ar.islamsobhi'?'نسخهٔ اسلام صبحی به‌صورت کاملِ سوره است؛ برای شنیدن، دکمهٔ پخش را بزن.':'قاری عوض شد؛ برای شنیدن، آیهٔ موردنظر را پخش کن.';
+ renderVerses();
 });
 function togglePlayback(){if(audio.paused){if(audio.src)audio.play().catch(()=>playVerse(currentAyah));else playVerse(currentAyah)}else audio.pause()}
 function stopPlayback(){audioRequest++;audioSources=[];audioSourceIndex=0;audio.pause();audio.removeAttribute('src');audio.load();document.getElementById('audioStatus').textContent='پخش متوقف شد.'}
