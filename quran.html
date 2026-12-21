@@ -27,7 +27,7 @@
 <div class="section-head"><div class="kicker">قرآن کریم · سورهٔ ۳۱</div><h2>متن، ترجمه و تلاوت آیه‌به‌آیه</h2><p class="lead">هر آیه را جداگانه پخش کن یا پخش ترتیبی را روشن کن تا تلاوت از آیهٔ انتخاب‌شده ادامه پیدا کند.</p></div>
 <div class="panel">
 <div class="verse-tools"><button class="pill active" id="showBoth" onclick="setVerseMode('both')">عربی و ترجمه</button><button class="pill" id="showArabic" onclick="setVerseMode('arabic')">فقط عربی</button><button class="pill" id="showTranslation" onclick="setVerseMode('translation')">فقط ترجمه</button></div>
-<div class="translation-tools"><label for="reciterChoice">انتخاب قاری:</label><select id="reciterChoice"><option value="ar.alafasy" data-bitrate="128">مشاری العفاسی</option><option value="ar.minshawi" data-bitrate="128">محمد صدیق منشاوی</option><option value="ar.husary" data-bitrate="128">محمود خلیل حصری</option><option value="ar.abdulbasit" data-bitrate="192">عبدالباسط عبدالصمد</option></select><label for="translationChoice">ترجمه:</label><select id="translationChoice"><option value="rowwad">رواد · ذخیره‌شده</option><option value="fooladvand">فولادوند · آنلاین</option></select></div>
+<div class="translation-tools"><label for="reciterChoice">انتخاب قاری:</label><select id="reciterChoice"><option value="ar.parhizgar" data-bitrate="48">شهریار پرهیزگار · قاری ایرانی</option><option value="ar.alafasy" data-bitrate="128">مشاری العفاسی</option><option value="ar.minshawi" data-bitrate="128">محمد صدیق منشاوی</option><option value="ar.husary" data-bitrate="128">محمود خلیل حصری</option><option value="ar.abdulbasit" data-bitrate="192">عبدالباسط عبدالصمد</option></select><label for="translationChoice">ترجمه:</label><select id="translationChoice"><option value="rowwad">رواد · ذخیره‌شده</option><option value="fooladvand">فولادوند · آنلاین</option></select></div>
 <div class="quran-tools"><input id="verseSearch" type="search" placeholder="جست‌وجو در متن عربی و ترجمه..." aria-label="جست‌وجوی آیه"><input id="jumpAyah" type="number" min="1" max="34" placeholder="شماره آیه (۱ تا ۳۴)" aria-label="رفتن به شماره آیه"><button class="pill" onclick="jumpToAyah()">رفتن به آیه</button><button class="pill" onclick="continueReading()">ادامه از آخرین آیه</button><button class="pill" onclick="playRandomAyah()">آیهٔ تصادفی</button><button class="pill" id="favoritesFilter" onclick="toggleFavoritesFilter()">آیه‌های نشان‌شده</button></div>
 <div class="progress-track" aria-label="پیشرفت مطالعه"><div class="progress-fill" id="readingProgress"></div></div>
 <div class="audio-current" id="readingProgressText">پیشرفت مطالعه: ۰ از ۳۴ آیه</div>
@@ -48,7 +48,7 @@ const canvas=document.getElementById('stars');if(canvas){const ctx=canvas.getCon
 let verseMode='both',verseData=[],currentAyah=1,sequential=true,repeatOne=false,favorites=new Set(JSON.parse(localStorage.getItem('mmd-luqman-favorites')||'[]')),favoritesOnly=false,audioSources=[],audioSourceIndex=0,audioRequest=0;
 const audio=document.getElementById('quranAudio');
 const reciterInfo={
- 'ar.alafasy':{name:'مشاری العفاسی',bitrate:128,everyAyah:'Alafasy_128kbps'},
+ 'ar.parhizgar':{name:'شهریار پرهیزگار',bitrate:48},\n 'ar.alafasy':{name:'مشاری العفاسی',bitrate:128,everyAyah:'Alafasy_128kbps'},
  'ar.minshawi':{name:'محمد صدیق منشاوی',bitrate:128},
  'ar.husary':{name:'محمود خلیل حصری',bitrate:128},
  'ar.abdulbasit':{name:'عبدالباسط عبدالصمد',bitrate:192}
@@ -79,7 +79,7 @@ async function loadVerses(){
 }
 function makeAudioSources(v,edition){
  const info=reciterInfo[edition],global=v.globalNumber;
- const bitrates=info.bitrate===192?[192,128,64]:[128,64,48];
+ const bitrates=info.bitrate===192?[192,128,64]:info.bitrate===48?[48,64,32]:[128,64,48];
  const urls=bitrates.map(rate=>'https://cdn.islamic.network/quran/audio/'+rate+'/'+edition+'/'+global+'.mp3');
  urls.push('https://cdn.alislam.ru/quran/audio/'+bitrates[0]+'/'+edition+'/'+global+'.mp3');
  if(edition==='ar.alafasy'){const local='031'+String(v.numberInSurah).padStart(3,'0')+'.mp3';urls.push('https://everyayah.com/data/Alafasy_128kbps/'+local)}
