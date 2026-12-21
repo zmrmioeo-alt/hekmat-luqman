@@ -79,6 +79,7 @@ async function loadLiveReciters(){
   const unique=new Map();
   editions.forEach(item=>unique.set(item.identifier,item));
   const sorted=[...unique.values()].sort((a,b)=>(a.name||a.englishName||'').localeCompare(b.name||b.englishName||'','ar'));
+  if(!unique.has('ar.islamsobhi'))sorted.unshift({identifier:'ar.islamsobhi',name:'استاد اسلام صبحی · قاری اصلی'});
   select.replaceChildren();
   sorted.forEach(item=>{
    const option=document.createElement('option');
@@ -88,9 +89,8 @@ async function loadLiveReciters(){
    select.append(option);
    reciterInfo[item.identifier]={name:item.name,bitrate:128};
   });
-  if(unique.has(selected))select.value=selected;
-  else if(unique.has('ar.parhizgar'))select.value='ar.parhizgar';
-  else select.selectedIndex=0;
+  if(sorted.some(item=>item.identifier===selected))select.value=selected;
+  else select.value='ar.islamsobhi';
   status.textContent='فهرست زندهٔ قاری‌ها بارگذاری شد: '+sorted.length+' تلاوت آیه‌به‌آیه.';
  }catch(error){
   status.textContent='فهرست آنلاین قاری‌ها در دسترس نیست؛ قاری‌های ذخیره‌شده همچنان قابل انتخاب‌اند.';
