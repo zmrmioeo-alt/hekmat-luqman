@@ -15,8 +15,10 @@
 .translation-tools select{font:inherit;border:1px solid #dfc18466;border-radius:14px;background:#102b22;color:#f0dfb9;padding:8px 12px}
 .verse-play{margin-top:10px}
 @media(max-width:520px){.page-links{grid-template-columns:1fr}.page-top{padding:24px 12px}.audio-console{padding:13px}}
-.reciter-note{line-height:1.9}.audio-video{box-shadow:0 12px 36px #0005;border:1px solid #dfc18455}@media(max-width:520px){.audio-video{border-radius:12px}}\n</style><link rel="stylesheet" href="./mmd-premium.css?v=1">
-<link rel="stylesheet" href="./mmd-redesign.css?v=2"></head>\n<body>
+.reciter-note{line-height:1.9}.audio-video{box-shadow:0 12px 36px #0005;border:1px solid #dfc18455}@media(max-width:520px){.audio-video{border-radius:12px}}
+</style><link rel="stylesheet" href="./mmd-premium.css?v=1">
+<link rel="stylesheet" href="./mmd-redesign.css?v=2"></head>
+<body>
 <canvas id="stars"></canvas>
 <header class="page-top"><a href="./index.html">MMD · حکمت لقمان</a><h1>آیات و تلاوت</h1><p>سورهٔ مبارکه لقمان · ۳۴ آیه با پخش جداگانه و ترتیبی</p></header>
 <nav class="nav"><a href="./index.html">خانه</a><a href="./platform.html">پلتفرم جامع</a><a href="./quran.html">آیات و تلاوت</a><a href="./wisdom.html">پنجره‌های حکمت</a><a href="./quiz.html">آزمون</a></nav>
@@ -107,7 +109,9 @@ function stopPlayback(){audioRequest++;audioSources=[];audioSourceIndex=0;audio.
 function toggleSequence(){sequential=!sequential;const b=document.getElementById('sequenceBtn');b.classList.toggle('active',sequential);b.textContent='پخش ترتیبی: '+(sequential?'روشن':'خاموش')}
 function toggleRepeat(){repeatOne=!repeatOne;const b=document.getElementById('repeatBtn');b.classList.toggle('active',repeatOne);b.textContent='تکرار آیه: '+(repeatOne?'روشن':'خاموش')}
 function jumpToAyah(){const n=Number(document.getElementById('jumpAyah').value);if(n>=1&&n<=34){document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});playVerse(n)}}
-function toggleFavoritesFilter(){favoritesOnly=!favoritesOnly;document.getElementById('favoritesFilter').classList.toggle('active',favoritesOnly);renderVerses()}\nfunction continueReading(){const n=Number(localStorage.getItem('mmd-luqman-last-read')||1);document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});playVerse(n)}\nfunction playRandomAyah(){playVerse(Math.floor(Math.random()*34)+1)}
+function toggleFavoritesFilter(){favoritesOnly=!favoritesOnly;document.getElementById('favoritesFilter').classList.toggle('active',favoritesOnly);renderVerses()}
+function continueReading(){const n=Number(localStorage.getItem('mmd-luqman-last-read')||1);document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});playVerse(n)}
+function playRandomAyah(){playVerse(Math.floor(Math.random()*34)+1)}
 document.getElementById('verseSearch').addEventListener('input',renderVerses);
 document.getElementById('translationChoice').addEventListener('change',async e=>{
  const st=document.getElementById('verseStatus');if(e.target.value==='rowwad'){verseData.forEach(v=>v.translation=v.translationRowwad);renderVerses();return}
