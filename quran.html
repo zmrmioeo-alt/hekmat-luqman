@@ -34,7 +34,7 @@
 <div class="audio-console" id="playerConsole">
 <h3>پخش‌کنندهٔ هوشمند سورهٔ لقمان</h3>
 <div class="audio-current" id="audioCurrent">برای شروع، یک آیه را انتخاب کن.</div>
-<audio id="quranAudio" preload="none" controls></audio><p style="text-align:center"><a id="audioDirectLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;color:#d56d24;font-weight:700">اگر پخش‌کننده کار نکرد، فایل صوتی را مستقیم باز کن</a></p>
+<audio id="quranAudio" preload="metadata" controls playsinline aria-label="پخش تلاوت قرآن"></audio><p style="text-align:center"><a id="audioDirectLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;color:#d56d24;font-weight:700">اگر پخش‌کننده کار نکرد، فایل صوتی را مستقیم باز کن</a></p>
 <div class="audio-actions"><button id="playPause" onclick="togglePlayback()">پخش / مکث</button><button onclick="stopPlayback()">توقف</button><button id="sequenceBtn" class="active" onclick="toggleSequence()">پخش ترتیبی: روشن</button><button id="repeatBtn" onclick="toggleRepeat()">تکرار آیه: خاموش</button><button onclick="playVerse(Math.max(1,currentAyah-1))">آیهٔ قبل</button><button onclick="playVerse(Math.min(34,currentAyah+1))">آیهٔ بعد</button></div>
 <div class="audio-status" id="audioStatus" role="status">صوت هر آیه هنگام انتخاب از منبع تلاوت دریافت می‌شود.</div>
 </div>
@@ -96,7 +96,7 @@ async function loadLiveReciters(){
   status.textContent='فهرست آنلاین قاری‌ها در دسترس نیست؛ قاری‌های ذخیره‌شده همچنان قابل انتخاب‌اند.';
  }
 }
-function faNum(n){return String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function faNum(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 function setVerseMode(mode){verseMode=mode;['both','arabic','translation'].forEach(x=>{const id=x==='both'?'showBoth':x==='arabic'?'showArabic':'showTranslation';document.getElementById(id).classList.toggle('active',mode===x)});renderVerses()}
 function saveFavorites(){localStorage.setItem('mmd-luqman-favorites',JSON.stringify([...favorites]))}
 function updateProgress(){const count=Number(localStorage.getItem('mmd-luqman-read-count')||0);document.getElementById('readingProgress').style.width=Math.min(100,count/34*100)+'%';document.getElementById('readingProgressText').textContent='پیشرفت مطالعه: '+faNum(count)+' از ۳۴ آیه'}
@@ -158,7 +158,6 @@ async function playVerse(n){
  }
  const v=verseData.find(x=>x.numberInSurah===n);if(!v)return;
  currentAyah=n;renderVerses();markRead(n);
- const edition=document.getElementById('reciterChoice').value;
  const info=reciterInfo[edition];
  if(!info){document.getElementById('audioStatus').textContent='این قاری هنوز فایل صوتی تأییدشده ندارد.';return}
  document.getElementById('audioCurrent').textContent='آیهٔ '+faNum(n)+' · '+info.name;
@@ -200,6 +199,10 @@ function tryNextAudio(token){
 }
 audio.addEventListener('ended',()=>{if(repeatOne){audio.currentTime=0;audio.play().catch(()=>{});return}if(document.getElementById('reciterChoice').value==='ar.islamsobhi'){document.getElementById('audioStatus').textContent='تلاوت کامل سورهٔ لقمان با صدای استاد اسلام صبحی به پایان رسید.';return}if(sequential&&currentAyah<34)playVerse(currentAyah+1);else document.getElementById('audioStatus').textContent='تلاوت به پایان رسید.'});
 audio.addEventListener('error',()=>{if(audioSources.length&&audioSourceIndex<audioSources.length)tryNextAudio(audioRequest);else if(audioSources.length)document.getElementById('audioStatus').textContent='اتصال به فایل صوتی برقرار نشد؛ ممکن است میزبان از اینترنت فعلی در دسترس نباشد. لینک مستقیم را امتحان کن.'});
+audio.addEventListener('waiting',()=>{document.getElementById('audioStatus').textContent='صوت در حال دریافت داده است؛ اگر مکث طولانی شد، اتصال میزبان صوتی را بررسی می‌کنیم.'});
+audio.addEventListener('stalled',()=>{document.getElementById('audioStatus').textContent='دریافت صوت موقتاً متوقف شده؛ منتظر اتصال دوباره هستیم.'});
+audio.addEventListener('playing',()=>{document.getElementById('audioStatus').textContent='تلاوت در حال پخش است.'});
+audio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(audio.duration)){const m=Math.floor(audio.duration/60),s=Math.floor(audio.duration%60);document.getElementById('audioCurrent').textContent+=' · مدت: '+faNum(m)+':'+faNum(String(s).padStart(2,'0'))}});
 document.getElementById('reciterChoice').addEventListener('change',()=>{
  const edition=document.getElementById('reciterChoice').value;
  const info=reciterInfo[edition];
