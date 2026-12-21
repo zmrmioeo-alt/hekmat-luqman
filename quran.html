@@ -25,7 +25,10 @@
 <div class="section-head"><div class="kicker">قرآن کریم · سورهٔ ۳۱</div><h2>متن، ترجمه و تلاوت آیه‌به‌آیه</h2><p class="lead">هر آیه را جداگانه پخش کن یا پخش ترتیبی را روشن کن تا تلاوت از آیهٔ انتخاب‌شده ادامه پیدا کند.</p></div>
 <div class="panel">
 <div class="verse-tools"><button class="pill active" id="showBoth" onclick="setVerseMode('both')">عربی و ترجمه</button><button class="pill" id="showArabic" onclick="setVerseMode('arabic')">فقط عربی</button><button class="pill" id="showTranslation" onclick="setVerseMode('translation')">فقط ترجمه</button></div>
-<div class="translation-tools"><label for="reciterChoice">قاری:</label><select id="reciterChoice"><option value="1">مشاری العفاسی</option><option value="2">ابوبکر شاطری</option><option value="3">ناصر القطامی</option><option value="4">یاسر الدوسری</option><option value="5">هانی الرفاعی</option></select><label for="translationChoice">ترجمه:</label><select id="translationChoice"><option value="rowwad">رواد · ذخیره‌شده</option><option value="fooladvand">فولادوند · آنلاین</option></select></div>
+<div class="translation-tools"><label for="reciterChoice">انتخاب قاری:</label><select id="reciterChoice"><option value="ar.alafasy" data-bitrate="128">مشاری العفاسی</option><option value="ar.minshawi" data-bitrate="128">محمد صدیق منشاوی</option><option value="ar.husary" data-bitrate="128">محمود خلیل حصری</option><option value="ar.abdulbasit" data-bitrate="192">عبدالباسط عبدالصمد</option></select><label for="translationChoice">ترجمه:</label><select id="translationChoice"><option value="rowwad">رواد · ذخیره‌شده</option><option value="fooladvand">فولادوند · آنلاین</option></select></div>
+<div class="quran-tools"><input id="verseSearch" type="search" placeholder="جست‌وجو در متن عربی و ترجمه..." aria-label="جست‌وجوی آیه"><input id="jumpAyah" type="number" min="1" max="34" placeholder="شماره آیه (۱ تا ۳۴)" aria-label="رفتن به شماره آیه"><button class="pill" onclick="jumpToAyah()">رفتن به آیه</button><button class="pill" id="favoritesFilter" onclick="toggleFavoritesFilter()">آیه‌های نشان‌شده</button></div>
+<div class="progress-track" aria-label="پیشرفت مطالعه"><div class="progress-fill" id="readingProgress"></div></div>
+<div class="audio-current" id="readingProgressText">پیشرفت مطالعه: ۰ از ۳۴ آیه</div>
 <div class="audio-console" id="playerConsole">
 <h3>پخش‌کنندهٔ هوشمند سورهٔ لقمان</h3>
 <div class="audio-current" id="audioCurrent">برای شروع، یک آیه را انتخاب کن.</div>
@@ -40,52 +43,72 @@
 <script>
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 const canvas=document.getElementById('stars');if(canvas){const ctx=canvas.getContext('2d');let stars=[];function resize(){canvas.width=innerWidth;canvas.height=innerHeight;stars=Array.from({length:55},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.2+.3,a:Math.random()*.5+.15,s:Math.random()*.008+.002}))}function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(p=>{p.a+=p.s;if(p.a>.8||p.a<.12)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(110,231,220,'+p.a+')';ctx.fill()});requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();}
-let verseMode='both',verseData=[],currentAyah=1,sequential=true,repeatOne=false,loadingAudio=false;
+let verseMode='both',verseData=[],currentAyah=1,sequential=true,repeatOne=false,favorites=new Set(JSON.parse(localStorage.getItem('mmd-luqman-favorites')||'[]')),favoritesOnly=false,audioSources=[],audioSourceIndex=0,audioRequest=0;
 const audio=document.getElementById('quranAudio');
-function faNum(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+const reciterInfo={
+ 'ar.alafasy':{name:'مشاری العفاسی',bitrate:128,everyAyah:'Alafasy_128kbps'},
+ 'ar.minshawi':{name:'محمد صدیق منشاوی',bitrate:128},
+ 'ar.husary':{name:'محمود خلیل حصری',bitrate:128},
+ 'ar.abdulbasit':{name:'عبدالباسط عبدالصمد',bitrate:192}
+};
+function faNum(n){return String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 function setVerseMode(mode){verseMode=mode;['both','arabic','translation'].forEach(x=>{const id=x==='both'?'showBoth':x==='arabic'?'showArabic':'showTranslation';document.getElementById(id).classList.toggle('active',mode===x)});renderVerses()}
+function saveFavorites(){localStorage.setItem('mmd-luqman-favorites',JSON.stringify([...favorites]))}
+function updateProgress(){const count=Number(localStorage.getItem('mmd-luqman-read-count')||0);document.getElementById('readingProgress').style.width=Math.min(100,count/34*100)+'%';document.getElementById('readingProgressText').textContent='پیشرفت مطالعه: '+faNum(count)+' از ۳۴ آیه'}
+function markRead(n){let read=new Set(JSON.parse(localStorage.getItem('mmd-luqman-read')||'[]'));read.add(n);localStorage.setItem('mmd-luqman-read',JSON.stringify([...read]));localStorage.setItem('mmd-luqman-read-count',read.size);updateProgress()}
 function renderVerses(){
- const box=document.getElementById('verseList');box.replaceChildren();
- verseData.forEach(v=>{
+ const box=document.getElementById('verseList'),query=(document.getElementById('verseSearch')?.value||'').trim().toLowerCase();box.replaceChildren();
+ const visible=verseData.filter(v=>(!favoritesOnly||favorites.has(v.numberInSurah))&&(!query||(''+v.arabic+' '+v.translation+' '+v.numberInSurah).toLowerCase().includes(query)));
+ visible.forEach(v=>{
   const el=document.createElement('article');el.className='verse'+(v.numberInSurah===currentAyah?' active-verse':'');el.id='verse-'+v.numberInSurah;
   const head=document.createElement('div');head.className='vtop';const num=document.createElement('b');num.textContent='آیهٔ '+faNum(v.numberInSurah);const surah=document.createElement('span');surah.textContent='سوره لقمان';head.append(num,surah);el.append(head);
   if(verseMode!=='translation'){const ar=document.createElement('div');ar.className='arabic';ar.textContent=v.arabic;el.append(ar)}
   if(verseMode!=='arabic'){const tr=document.createElement('p');tr.className='translation';tr.textContent=v.translation;el.append(tr)}
-  const btn=document.createElement('button');btn.className='audio verse-play';btn.textContent='▶ پخش آیه';btn.onclick=()=>playVerse(v.numberInSurah);el.append(btn);
-  box.append(el);
+  const actions=document.createElement('div');actions.className='verse-actions';
+  const btn=document.createElement('button');btn.className='audio verse-play';btn.textContent='▶ پخش آیه';btn.onclick=()=>playVerse(v.numberInSurah);
+  const fav=document.createElement('button');fav.className='pill';fav.textContent=favorites.has(v.numberInSurah)?'★ نشان‌شده':'☆ ذخیره آیه';fav.onclick=()=>{favorites.has(v.numberInSurah)?favorites.delete(v.numberInSurah):favorites.add(v.numberInSurah);saveFavorites();renderVerses()};
+  actions.append(btn,fav);el.append(actions);box.append(el);
  });
- document.getElementById('verseStatus').textContent='۳۴ آیه از متن ذخیره‌شده بارگذاری شد.';
+ document.getElementById('verseStatus').textContent=visible.length+' آیه نمایش داده می‌شود.';
 }
 async function loadVerses(){
- try{const r=await fetch('./quran-data.json',{cache:'no-store'});if(!r.ok)throw Error('data');const d=await r.json();if(!Array.isArray(d.verses)||d.verses.length!==34)throw Error('count');verseData=d.verses.map((v,i)=>({...v,numberInSurah:i+1,translationRowwad:v.translation,translation:v.translation}));renderVerses()}
+ try{const r=await fetch('./quran-data.json',{cache:'no-store'});if(!r.ok)throw Error('data');const d=await r.json();if(!Array.isArray(d.verses)||d.verses.length!==34)throw Error('count');verseData=d.verses.map((v,i)=>({...v,numberInSurah:i+1,translationRowwad:v.translation,translation:v.translation}));renderVerses();updateProgress()}
  catch(e){document.getElementById('verseStatus').textContent='بارگذاری متن آیات ناموفق بود؛ اتصال را بررسی و صفحه را تازه‌سازی کن.'}
 }
-async function getAyahAudioUrl(n,reciter){
- const endpoint='https://quranapi.pages.dev/api/audio/31/'+n+'.json';
- const response=await fetch(endpoint,{cache:'force-cache'});if(!response.ok)throw Error('audio-api');
- const data=await response.json();const item=data[String(reciter)];if(!item||!item.url)throw Error('audio-missing');return item.url;
+function makeAudioSources(v,edition){
+ const info=reciterInfo[edition],global=v.globalNumber;
+ const bitrates=info.bitrate===192?[192,128,64]:[128,64,48];
+ const urls=bitrates.map(rate=>'https://cdn.islamic.network/quran/audio/'+rate+'/'+edition+'/'+global+'.mp3');
+ urls.push('https://cdn.alislam.ru/quran/audio/'+bitrates[0]+'/'+edition+'/'+global+'.mp3');
+ if(edition==='ar.alafasy'){const local='031'+String(v.numberInSurah).padStart(3,'0')+'.mp3';urls.push('https://everyayah.com/data/Alafasy_128kbps/'+local)}
+ return [...new Set(urls)];
+}
+function tryNextAudio(token){
+ if(token!==audioRequest)return;
+ if(audioSourceIndex>=audioSources.length){document.getElementById('audioStatus').textContent='اینترنت به منابع صوتی دسترسی ندارد یا فایل دریافت نشد. متن آیات و امکانات مطالعه همچنان فعال‌اند.';return}
+ const url=audioSources[audioSourceIndex++];document.getElementById('audioStatus').textContent='در حال امتحان منبع صوتی '+audioSourceIndex+' از '+audioSources.length+'...';
+ audio.src=url;audio.load();
+ const p=audio.play();if(p&&p.catch)p.catch(err=>{if(token!==audioRequest)return;if(err.name==='NotAllowedError'){document.getElementById('audioStatus').textContent='مرورگر اجازهٔ پخش خودکار نداد؛ دکمهٔ پخش روی نوار صوت را لمس کن.'}else tryNextAudio(token)});
 }
 async function playVerse(n){
  if(!verseData.length||n<1||n>34)return;
- currentAyah=n;renderVerses();document.getElementById('audioCurrent').textContent='در حال آماده‌سازی آیهٔ '+faNum(n);
- document.getElementById('audioStatus').textContent='در حال دریافت فایل صوتی...';loadingAudio=true;
- try{
-  const reciter=document.getElementById('reciterChoice').value;let url;
-  try{url=await getAyahAudioUrl(n,reciter)}
-  catch(err){if(reciter!=='1')throw err;const pad=String(n).padStart(3,'0');url='https://everyayah.com/data/Alafasy_128kbps/031'+pad+'.mp3'}
-  audio.src=url;audio.load();await audio.play();
-  document.getElementById('audioCurrent').textContent='در حال پخش آیهٔ '+faNum(n)+' · '+document.getElementById('reciterChoice').selectedOptions[0].textContent;
-  document.getElementById('audioStatus').textContent='تلاوت در حال پخش است.';
-  document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});
- }catch(e){document.getElementById('audioStatus').textContent='صوت بارگذاری نشد؛ ممکن است سرویس صوتی در اینترنت فعلی در دسترس نباشد. متن آیه همچنان قابل مطالعه است.'}
- finally{loadingAudio=false}
+ const v=verseData.find(x=>x.numberInSurah===n);if(!v)return;
+ currentAyah=n;renderVerses();markRead(n);
+ document.getElementById('audioCurrent').textContent='آیهٔ '+faNum(n)+' · '+reciterInfo[document.getElementById('reciterChoice').value].name;
+ document.getElementById('audioStatus').textContent='در حال آماده‌سازی فایل صوتی...';
+ const token=++audioRequest,edition=document.getElementById('reciterChoice').value;
+ audioSources=makeAudioSources(v,edition);audioSourceIndex=0;tryNextAudio(token);
+ document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});
 }
 audio.addEventListener('ended',()=>{if(repeatOne){audio.currentTime=0;audio.play().catch(()=>{});return}if(sequential&&currentAyah<34)playVerse(currentAyah+1);else document.getElementById('audioStatus').textContent='تلاوت به پایان رسید.'});
-audio.addEventListener('error',()=>{if(audio.src)document.getElementById('audioStatus').textContent='پخش فایل صوتی ممکن نشد؛ اتصال به منبع صوت را بررسی کن.'});
-function togglePlayback(){if(audio.paused){if(audio.src)audio.play().catch(()=>{});else playVerse(currentAyah)}else audio.pause()}
-function stopPlayback(){audio.pause();audio.currentTime=0;document.getElementById('audioStatus').textContent='پخش متوقف شد.'}
+audio.addEventListener('error',()=>{if(audio.src)tryNextAudio(audioRequest)});
+function togglePlayback(){if(audio.paused){if(audio.src)audio.play().catch(()=>playVerse(currentAyah));else playVerse(currentAyah)}else audio.pause()}
+function stopPlayback(){audioRequest++;audio.pause();audio.removeAttribute('src');audio.load();document.getElementById('audioStatus').textContent='پخش متوقف شد.'}
 function toggleSequence(){sequential=!sequential;const b=document.getElementById('sequenceBtn');b.classList.toggle('active',sequential);b.textContent='پخش ترتیبی: '+(sequential?'روشن':'خاموش')}
 function toggleRepeat(){repeatOne=!repeatOne;const b=document.getElementById('repeatBtn');b.classList.toggle('active',repeatOne);b.textContent='تکرار آیه: '+(repeatOne?'روشن':'خاموش')}
+function jumpToAyah(){const n=Number(document.getElementById('jumpAyah').value);if(n>=1&&n<=34){document.getElementById('verse-'+n)?.scrollIntoView({behavior:'smooth',block:'center'});playVerse(n)}}
+function toggleFavoritesFilter(){favoritesOnly=!favoritesOnly;document.getElementById('favoritesFilter').classList.toggle('active',favoritesOnly);renderVerses()}
+document.getElementById('verseSearch').addEventListener('input',renderVerses);
 document.getElementById('translationChoice').addEventListener('change',async e=>{
  const st=document.getElementById('verseStatus');if(e.target.value==='rowwad'){verseData.forEach(v=>v.translation=v.translationRowwad);renderVerses();return}
  st.textContent='در حال دریافت ترجمهٔ فولادوند...';
