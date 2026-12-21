@@ -36,7 +36,7 @@ function setVerseMode(mode){
  document.getElementById('showTranslation').classList.toggle('active',mode==='translation');
  renderVerses();
 }
-function faNum(n){return String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function faNum(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 function renderVerses(){
  const box=document.getElementById('verseList');box.replaceChildren();
  verseData.forEach(v=>{
