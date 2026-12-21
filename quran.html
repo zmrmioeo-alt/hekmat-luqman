@@ -34,7 +34,7 @@
 <div class="audio-console" id="playerConsole">
 <h3>پخش‌کنندهٔ هوشمند سورهٔ لقمان</h3>
 <div class="audio-current" id="audioCurrent">برای شروع، یک آیه را انتخاب کن.</div>
-<audio id="quranAudio" preload="none" controls></audio>
+<audio id="quranAudio" preload="none" controls></audio><p style="text-align:center"><a id="audioDirectLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;color:#d56d24;font-weight:700">اگر پخش‌کننده کار نکرد، فایل صوتی را مستقیم باز کن</a></p>
 <div class="audio-actions"><button id="playPause" onclick="togglePlayback()">پخش / مکث</button><button onclick="stopPlayback()">توقف</button><button id="sequenceBtn" class="active" onclick="toggleSequence()">پخش ترتیبی: روشن</button><button id="repeatBtn" onclick="toggleRepeat()">تکرار آیه: خاموش</button><button onclick="playVerse(Math.max(1,currentAyah-1))">آیهٔ قبل</button><button onclick="playVerse(Math.min(34,currentAyah+1))">آیهٔ بعد</button></div>
 <div class="audio-status" id="audioStatus" role="status">صوت هر آیه هنگام انتخاب از منبع تلاوت دریافت می‌شود.</div>
 </div>
