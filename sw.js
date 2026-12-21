@@ -1,5 +1,5 @@
-const CACHE_NAME='hekmat-luqman-v5';
-const APP_SHELL=['./index.html','./preview.html','./quran.html','./wisdom.html','./quiz.html','./install.html','./quran-data.json','./manifest.webmanifest','./icon.svg'];
+const CACHE_NAME='hekmat-luqman-v6';
+const APP_SHELL=['./index.html','./preview.html','./quran.html','./wisdom.html','./quiz.html','./install.html','./platform.html','./mmd-premium.css','./quran-data.json','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
 });
