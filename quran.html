@@ -48,7 +48,8 @@ const canvas=document.getElementById('stars');if(canvas){const ctx=canvas.getCon
 let verseMode='both',verseData=[],currentAyah=1,sequential=true,repeatOne=false,favorites=new Set(JSON.parse(localStorage.getItem('mmd-luqman-favorites')||'[]')),favoritesOnly=false,audioSources=[],audioSourceIndex=0,audioRequest=0;
 const audio=document.getElementById('quranAudio');
 const reciterInfo={
- 'ar.parhizgar':{name:'شهریار پرهیزگار',bitrate:48},\n 'ar.alafasy':{name:'مشاری العفاسی',bitrate:128,everyAyah:'Alafasy_128kbps'},
+ 'ar.parhizgar':{name:'شهریار پرهیزگار',bitrate:48},
+ 'ar.alafasy':{name:'مشاری العفاسی',bitrate:128,everyAyah:'Alafasy_128kbps'},
  'ar.minshawi':{name:'محمد صدیق منشاوی',bitrate:128},
  'ar.husary':{name:'محمود خلیل حصری',bitrate:128},
  'ar.abdulbasit':{name:'عبدالباسط عبدالصمد',bitrate:192}
